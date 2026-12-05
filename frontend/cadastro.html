@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Crie sua conta no AthletaNexus." />
+    <title>Criar conta | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/login.html">Entrar</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="auth-page">
+      <div class="container auth-layout">
+        <section class="auth-card card" aria-labelledby="cadastro-titulo">
+          <p class="eyebrow">Comece agora</p>
+          <h1 id="cadastro-titulo" class="auth-title">Criar conta</h1>
+          <p class="auth-subtitle">Personalize sua experiência e entre para a rede que conecta o esporte de base.</p>
+
+          <div class="wizard-steps" aria-label="Etapas do cadastro">
+            <div class="wizard-step is-active" data-step-indicator="1">1. Preferências</div>
+            <div class="wizard-step" data-step-indicator="2">2. Sua conta</div>
+          </div>
+
+          <form id="cadastro-form" class="form" novalidate>
+            <!-- PASSO 1: Preferências -->
+            <div class="wizard-panel is-active" data-step="1">
+              <div class="field">
+                <span class="field__label" id="label-topicos">Tópicos de interesse</span>
+                <p class="field__hint field__hint--tight">Escolha o que você quer ver no feed e nas recomendações.</p>
+                <div class="chips-grid" aria-labelledby="label-topicos">
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="conteudo_educativo" /><span class="chip-option__label">Conteúdo educativo</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="treinos" /><span class="chip-option__label">Treinos</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="jogadas" /><span class="chip-option__label">Jogadas</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="atletas_famosos" /><span class="chip-option__label">Atletas famosos</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="assuntos_atuais" /><span class="chip-option__label">Assuntos atuais</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="acessibilidade_esporte" /><span class="chip-option__label">Acessibilidade no esporte</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="saude" /><span class="chip-option__label">Saúde</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="jogos_partidas" /><span class="chip-option__label">Jogos/partidas</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="bastidores" /><span class="chip-option__label">Bastidores</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="nutricao" /><span class="chip-option__label">Nutrição</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="preparacao_fisica" /><span class="chip-option__label">Preparação física</span></label>
+                  <label class="chip-option"><input type="checkbox" name="topicos" value="peneiras_seletivas" /><span class="chip-option__label">Peneiras/seletivas</span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field__label" id="label-modalidades-pref">Modalidades de preferência</span>
+                <p class="field__hint field__hint--tight">Selecione as modalidades que você mais acompanha.</p>
+                <div class="chips-grid" id="modalidades-preferidas" aria-labelledby="label-modalidades-pref">
+                  <!-- preenchido via JS (com fallback) -->
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="input-interesse">Palavras-chave de interesse</label>
+                <p class="field__hint field__hint--tight">Digite e pressione Enter para adicionar (ex.: drible, base, sub-17).</p>
+                <div class="tag-input" id="tag-interesse" data-name="palavrasInteresse" data-max="20">
+                  <div class="tag-input__tags" data-tags></div>
+                  <input class="tag-input__control" id="input-interesse" data-tag-input type="text" placeholder="Adicionar palavra-chave..." />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="input-ocultar">Palavras-chave para ocultar/filtrar</label>
+                <p class="field__hint field__hint--tight">Conteúdos com essas palavras poderão ser ocultados do seu feed.</p>
+                <div class="tag-input" id="tag-ocultar" data-name="palavrasOcultar" data-max="20">
+                  <div class="tag-input__tags" data-tags></div>
+                  <input class="tag-input__control" id="input-ocultar" data-tag-input type="text" placeholder="Adicionar palavra para filtrar..." />
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <span></span>
+                <div class="wizard-actions__right">
+                  <button type="button" class="btn btn--primary" id="btn-proximo">Continuar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PASSO 2: Conta -->
+            <div class="wizard-panel" data-step="2">
+              <div class="field">
+                <label class="field__label" for="nome">Nome completo / Nome do clube</label>
+                <input class="field__input" id="nome" name="nome" type="text" autocomplete="name" required placeholder="Ex.: João Silva" />
+                <p class="field__hint">O nome pode se repetir. A identificação única é o @usuário.</p>
+                <p class="field__error" id="erro-nome" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="username">Nome de usuário (@)</label>
+                <input class="field__input" id="username" name="username" type="text" autocomplete="nickname" required placeholder="Ex.: joaosilva" maxlength="30" />
+                <p class="field__hint">Único na plataforma. Use letras minúsculas, números, "_" ou "." (sem espaços).</p>
+                <p class="field__error" id="erro-username" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="email">E-mail</label>
+                <input class="field__input" id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+                <p class="field__error" id="erro-email" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="tipoPerfil">Tipo de perfil</label>
+                <select class="field__input" id="tipoPerfil" name="tipoPerfil" required>
+                  <option value="">Selecione...</option>
+                  <option value="atleta">Atleta</option>
+                  <option value="treinador">Treinador</option>
+                  <option value="olheiro">Olheiro / Scout</option>
+                  <option value="clube">Clube</option>
+                  <option value="admirador">Fã de esporte (Admirador)</option>
+                </select>
+                <p class="field__error" id="erro-tipoPerfil" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="senha">Senha</label>
+                <input class="field__input" id="senha" name="senha" type="password" autocomplete="new-password" required placeholder="Mínimo 8 caracteres" />
+                <p class="field__error" id="erro-senha" aria-live="polite"></p>
+              </div>
+
+              <p class="form__feedback" id="form-feedback" role="status" aria-live="polite"></p>
+
+              <div class="wizard-actions">
+                <button type="button" class="btn btn--ghost" id="btn-voltar">Voltar</button>
+                <div class="wizard-actions__right">
+                  <button class="btn btn--primary" type="submit" id="btn-cadastro">Criar conta</button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <p class="auth-alt">Já tem conta? <a class="link" href="/login.html">Entrar</a></p>
+        </section>
+
+        <aside class="auth-aside" aria-label="Benefícios">
+          <div class="auth-aside__box">
+            <h2 class="auth-aside__title">Perfis para todo o ecossistema</h2>
+            <p class="auth-aside__text">O AthletaNexus conecta quem joga, quem treina, quem descobre talentos e quem apoia o esporte.</p>
+            <ul class="check-list">
+              <li><strong>Personalize:</strong> escolha tópicos e filtre o que não quer ver</li>
+              <li><strong>Atletas:</strong> mostre performance e objetivos</li>
+              <li><strong>Treinadores/Olheiros:</strong> encontre talentos por valências</li>
+              <li><strong>Clubes e fãs:</strong> oportunidades e comunidade</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/cadastro-page.js"></script>
+  </body>
+</html>

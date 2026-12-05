@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gerencie seu perfil de atleta no AthletaNexus." />
+    <title>Meu Perfil | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <span class="user-chip" id="user-chip" aria-live="polite"></span>
+            <button class="btn btn--ghost" type="button" id="btn-logout">Sair</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="profile-page">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">RF1 • Perfil do atleta</p>
+            <h1 class="section__title">Meu perfil esportivo</h1>
+            <p class="section__subtitle">Complete seu perfil para aumentar sua visibilidade para treinadores, olheiros e clubes.</p>
+          </div>
+        </div>
+
+        <div id="page-feedback" class="form__feedback page-feedback" role="status" aria-live="polite"></div>
+
+        <form id="perfil-form" class="profile-form" novalidate>
+          <section class="card form-section">
+            <div class="form-section__head">
+              <h2 class="form-section__title">Dados básicos</h2>
+              <p class="form-section__desc">Informações pessoais e de localização.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="nome">Nome (conta)</label>
+                <input class="field__input" id="nome" name="nome" type="text" disabled />
+              </div>
+              <div class="field">
+                <label class="field__label" for="dataNascimento">Data de nascimento</label>
+                <input class="field__input" id="dataNascimento" name="dataNascimento" type="date" />
+                <p class="field__error" id="erro-dataNascimento"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="idade">Idade (anos)</label>
+                <input class="field__input" id="idade" name="idade" type="number" min="8" max="80" placeholder="Ex.: 18" />
+                <p class="field__hint">Opcional (se preencher data de nascimento, pode usar como referência).</p>
+                <p class="field__error" id="erro-idade"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="cidade">Cidade</label>
+                <input class="field__input" id="cidade" name="cidade" type="text" placeholder="Ex.: São Paulo" />
+                <p class="field__error" id="erro-cidade"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="estado">UF</label>
+                <input class="field__input" id="estado" name="estado" type="text" maxlength="2" placeholder="SP" />
+                <p class="field__error" id="erro-estado"></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="bio">Bio</label>
+                <textarea class="field__input field__input--textarea" id="bio" name="bio" rows="3" placeholder="Conte um pouco sobre sua trajetória no esporte..."></textarea>
+                <p class="field__error" id="erro-bio"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head">
+              <h2 class="form-section__title">Perfil esportivo</h2>
+              <p class="form-section__desc">Modalidade, posição e características físicas.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="modalidadeId">Modalidade principal</label>
+                <select class="field__input" id="modalidadeId" name="modalidadeId">
+                  <option value="">Selecione...</option>
+                </select>
+                <p class="field__error" id="erro-modalidadeId"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="posicaoPrincipal">Posição principal</label>
+                <input class="field__input" id="posicaoPrincipal" name="posicaoPrincipal" type="text" placeholder="Ex.: Ponta, Armador, Goleiro..." />
+                <p class="field__error" id="erro-posicaoPrincipal"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="peDominante">Pé/Mão dominante</label>
+                <select class="field__input" id="peDominante" name="peDominante">
+                  <option value="">Não informado</option>
+                  <option value="direito">Direito(a)</option>
+                  <option value="esquerdo">Esquerdo(a)</option>
+                  <option value="ambos">Ambos</option>
+                </select>
+                <p class="field__error" id="erro-peDominante"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="alturaCm">Altura (cm)</label>
+                <input class="field__input" id="alturaCm" name="alturaCm" type="number" min="80" max="250" placeholder="175" />
+                <p class="field__error" id="erro-alturaCm"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pesoKg">Peso (kg)</label>
+                <input class="field__input" id="pesoKg" name="pesoKg" type="number" min="20" max="250" step="0.1" placeholder="70" />
+                <p class="field__error" id="erro-pesoKg"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="tempoExperienciaAnos">Tempo de experiência (anos)</label>
+                <input class="field__input" id="tempoExperienciaAnos" name="tempoExperienciaAnos" type="number" min="0" max="60" placeholder="Ex.: 3" />
+                <p class="field__error" id="erro-tempoExperienciaAnos"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="situacaoBusca">Situação atual (time/contratação)</label>
+                <select class="field__input" id="situacaoBusca" name="situacaoBusca">
+                  <option value="">Não informado</option>
+                  <option value="nao_procurando">Não estou procurando no momento</option>
+                  <option value="procurando_time">Procurando time</option>
+                  <option value="disponivel_contratacao">Disponível para contratação</option>
+                  <option value="procurando_time_e_disponivel">Procurando time e disponível para contratação</option>
+                </select>
+                <p class="field__error" id="erro-situacaoBusca"></p>
+              </div>
+              <div class="field field--checkbox">
+                <label class="checkbox-label">
+                  <input id="disponivelParaTestes" name="disponivelParaTestes" type="checkbox" checked />
+                  <span>Disponível para testes/seletivas</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head">
+              <h2 class="form-section__title">Objetivos e qualificações</h2>
+              <p class="form-section__desc">O que você busca e o que já conquistou.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label class="field__label" for="objetivoEsportivo">Objetivo esportivo</label>
+                <textarea class="field__input field__input--textarea" id="objetivoEsportivo" name="objetivoEsportivo" rows="3" placeholder="Ex.: Ingressar em categoria de base e disputar competições regionais."></textarea>
+                <p class="field__error" id="erro-objetivoEsportivo"></p>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="qualificacoes">Qualificações / conquistas</label>
+                <textarea class="field__input field__input--textarea" id="qualificacoes" name="qualificacoes" rows="3" placeholder="Ex.: Campeão municipal 2025, curso de arbitragem, capitão da equipe..."></textarea>
+                <p class="field__error" id="erro-qualificacoes"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head form-section__head--row">
+              <div>
+                <h2 class="form-section__title">Valências (técnicas/físicas)</h2>
+                <p class="form-section__desc">Estruture suas valências para facilitar filtros de recrutadores (RF2).</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--small" id="add-valencia">+ Adicionar</button>
+            </div>
+            <div id="valencias-list" class="repeat-list"></div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head form-section__head--row">
+              <div>
+                <h2 class="form-section__title">Métricas de performance</h2>
+                <p class="form-section__desc">Ex.: velocidade, salto, gols, assistências, tempo de prova.</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--small" id="add-metrica">+ Adicionar</button>
+            </div>
+            <div id="metricas-list" class="repeat-list"></div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head form-section__head--row">
+              <div>
+                <h2 class="form-section__title">Vídeos de destaque</h2>
+                <p class="form-section__desc">Cole links (YouTube, Instagram, etc.) dos seus melhores momentos.</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--small" id="add-video">+ Adicionar</button>
+            </div>
+            <div id="videos-list" class="repeat-list"></div>
+          </section>
+
+          <section class="card form-section">
+            <div class="form-section__head form-section__head--row">
+              <div>
+                <h2 class="form-section__title">Histórico esportivo</h2>
+                <p class="form-section__desc">Clubes, escolas, equipes e categorias por onde passou.</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--small" id="add-historico">+ Adicionar</button>
+            </div>
+            <div id="historico-list" class="repeat-list"></div>
+          </section>
+
+          <div class="form-actions">
+            <p class="form__feedback" id="save-feedback" role="status" aria-live="polite"></p>
+            <button class="btn btn--primary" type="submit" id="btn-salvar">Salvar perfil</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/perfil-page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+.profile-page { padding: 2rem 0 3rem; }
+.page-head { margin-bottom: 1rem; }
+.page-feedback { margin-bottom: 1rem; min-height: 1.2rem; }
+.user-chip { color: var(--color-text-muted); font-size: 0.9rem; font-weight: 600; margin-right: 0.5rem; }
+
+.profile-form { display: grid; gap: 1rem; }
+.form-section { padding: 1.25rem; }
+.form-section__head { margin-bottom: 1rem; }
+.form-section__head--row { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.form-section__title { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.form-section__desc { color: var(--color-text-muted); font-size: 0.92rem; }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.field--full { grid-column: 1 / -1; }
+.field__input--textarea { min-height: 96px; resize: vertical; }
+.field--checkbox { display: flex; align-items: end; padding-bottom: 0.5rem; }
+.checkbox-label { display: inline-flex; gap: 0.6rem; align-items: center; font-weight: 600; color: #2a3a32; }
+.checkbox-label input { width: 18px; height: 18px; }
+
+.repeat-list { display: grid; gap: 0.75rem; }
+.repeat-item { border: 1px solid #e3eae6; border-radius: 12px; padding: 1rem; background: #fbfdfc; }
+.repeat-grid { display: grid; gap: 0.75rem; }
+.repeat-grid--valencia { grid-template-columns: 180px 1fr 180px; }
+.repeat-grid--metrica { grid-template-columns: 1.2fr 120px 120px 180px; }
+.repeat-grid--video { grid-template-columns: 1fr 1.2fr 160px 160px; }
+.repeat-grid--historico { grid-template-columns: 1.2fr 140px 140px 160px 160px; }
+.repeat-item__remove { margin-top: 0.75rem; color: #8a2e2e; }
+
+.form-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0; }
+.form-actions .form__feedback { flex: 1; }
+
+@media (max-width: 980px) {
+  .repeat-grid--valencia,
+  .repeat-grid--metrica,
+  .repeat-grid--video,
+  .repeat-grid--historico { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .field--full { grid-column: auto; }
+  .repeat-grid--valencia,
+  .repeat-grid--metrica,
+  .repeat-grid--video,
+  .repeat-grid--historico { grid-template-columns: 1fr; }
+  .user-chip { display: block; margin-bottom: 0.5rem; }
+}

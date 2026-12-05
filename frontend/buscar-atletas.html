@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Busque atletas por modalidade, posição e valências no AthletaNexus." />
+    <title>Buscar atletas | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/perfil.html">Meu perfil</a>
+            <a class="btn btn--primary" href="/cadastro.html">Criar conta</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="search-page">
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">RF2 • Busca de atletas</p>
+          <h1 class="section__title">Encontre talentos por valências e perfil.</h1>
+          <p class="section__subtitle">Filtre atletas por modalidade, localização, posição e valências para otimizar a descoberta.</p>
+        </div>
+
+        <section class="card search-filters" aria-labelledby="filtros-titulo">
+          <h2 id="filtros-titulo" class="visually-hidden">Filtros de busca</h2>
+          <form id="busca-form" class="filters-form">
+            <div class="filters-grid">
+              <label class="field">
+                <span class="field__label">Busca</span>
+                <input class="field__input" id="q" name="q" type="search" placeholder="Nome, objetivo, bio..." />
+              </label>
+              <label class="field">
+                <span class="field__label">Modalidade</span>
+                <select class="field__input" id="modalidadeId" name="modalidadeId">
+                  <option value="">Todas</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">UF</span>
+                <input class="field__input" id="estado" name="estado" type="text" maxlength="2" placeholder="SP" />
+              </label>
+              <label class="field">
+                <span class="field__label">Cidade</span>
+                <input class="field__input" id="cidade" name="cidade" type="text" placeholder="Cidade" />
+              </label>
+              <label class="field">
+                <span class="field__label">Posição</span>
+                <input class="field__input" id="posicao" name="posicao" type="text" placeholder="Ex.: Ponta" />
+              </label>
+              <label class="field">
+                <span class="field__label">Tipo de valência</span>
+                <select class="field__input" id="valenciaTipo" name="valenciaTipo">
+                  <option value="">Todos</option>
+                  <option value="tecnica">Técnica</option>
+                  <option value="fisica">Física</option>
+                  <option value="tatica">Tática</option>
+                  <option value="mental">Mental</option>
+                  <option value="comportamental">Comportamental</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Nome da valência</span>
+                <input class="field__input" id="valenciaNome" name="valenciaNome" type="text" placeholder="Ex.: Velocidade" />
+              </label>
+            </div>
+            <div class="filters-actions">
+              <button type="submit" class="btn btn--primary">Buscar</button>
+              <button type="button" class="btn btn--secondary" id="btn-limpar">Limpar</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="results-bar">
+          <p id="results-info" class="results-info" aria-live="polite">Carregando atletas...</p>
+        </div>
+
+        <div id="results-feedback" class="form__feedback" role="status" aria-live="polite"></div>
+        <section id="results-list" class="results-grid" aria-label="Resultados da busca"></section>
+
+        <nav class="pagination" aria-label="Paginação">
+          <button type="button" class="btn btn--secondary btn--small" id="prev-page">Anterior</button>
+          <span id="page-info" class="pagination__info">Página 1</span>
+          <button type="button" class="btn btn--secondary btn--small" id="next-page">Próxima</button>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/busca-page.js"></script>
+  </body>
+</html>

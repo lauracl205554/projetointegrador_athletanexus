@@ -1,0 +1,56 @@
+# Decisões Técnicas (ADR simples) — AthletaNexus Web
+
+## ADR-001 — Stack e escopo inicial
+- **Data:** 2026-12-04
+- **Status:** Proposta (aguardando aprovação do usuário)
+- **Contexto:** Projeto de TCC (técnico em DS). Parte web do AthletaNexus, rede social para ecossistema esportivo brasileiro.
+- **Decisão proposta:**
+  - Linguagem: **JavaScript (estrito)** no desenvolvimento da aplicação. **Sem TypeScript.**
+  - Arquitetura: separação em `frontend/`, `backend/`, `database/` (monorepo simples).
+  - Backend: Node.js + JavaScript + API REST (Express) com camadas routes/controllers/services/repositories.
+  - Banco: **MySQL** com migrations SQL versionadas e queries parametrizadas.
+  - Frontend: HTML semântico + CSS modular (variáveis, BEM/camadas) + JavaScript para comportamento.
+  - Qualidade: modularização, validação de entrada, tratamento de erros padronizado, configuração por `.env`.
+- **Consequências:** estrutura clara para trabalho em equipe/agentes, manutenção facilitada, escopo controlado para MVP de TCC.
+
+## ADR-002 — Modalidades principais da fase inicial
+- **Data:** 2026-12-04
+- **Status:** Aprovada pelo usuário (informação de escopo)
+- **Decisão:** modalidades principais iniciais serão **Basquete, Vôlei de Quadra, Futebol, Futsal e Handebol de Quadra**.
+- **Consequências:** o modelo de dados e os filtros devem tratar modalidade como entidade/campo estruturado; arquitetura deve permitir inclusão de novas modalidades sem refatoração estrutural.
+
+## ADR-003 — Funcionalidades de rede social (visão ampliada)
+- **Data:** 2026-12-04
+- **Status:** Registrada (informada pelo usuário; priorização por etapas)
+- **Decisão:** além de RF1-RF3, o produto deve prever: cadastro de treinadores/clubes/fãs, chat, recomendações de perfis e feed com postagens e interações.
+- **Consequências:** essas features entram no backlog e serão implementadas por etapas pequenas (MVP primeiro), mantendo modularidade e modelo de dados expansível.
+
+## ADR-004 — Implementação do RF1 (Etapa 3)
+- **Data:** 2026-12-04
+- **Status:** Implementada (base)
+- **Decisão:** implementar RF1 em etapas, começando pelo **núcleo do perfil do atleta** com dados estruturados (modalidade, posição, valências, métricas, vídeos por link e histórico) e API autenticada (`/api/athletes/me`).
+- **Consequências:** viabiliza evolução para RF2 (busca/filtros por valências e modalidade) sem refatoração de modelo; mídias ficam como links no MVP.
+
+## ADR-005 — Implementação do RF2 (Etapa 4)
+- **Data:** 2026-12-04
+- **Status:** Implementada (base)
+- **Decisão:** implementar busca pública de atletas com filtros por modalidade/localização/posição/valências e página de perfil público somente leitura.
+- **Consequências:** recrutadores conseguem descobrir atletas (núcleo do RF2). Próximos incrementos: comparação/shortlist, permissões por tipo de perfil e ordenação avançada.
+
+## ADR-006 — Backlog adicional (preferências, bloqueio, matches)
+- **Data:** 2026-12-04
+- **Status:** Registrada (solicitada pelo usuário)
+- **Decisão:** incluir no backlog: onboarding de preferências de conteúdo no cadastro, bloqueio de usuários e aba de matches para atletas e olheiros.
+- **Consequências:** exige modelagem de preferências/tópicos, tabela de bloqueios e lógica de match; será priorizado em etapas pequenas para não comprometer o MVP.
+
+## ADR-007 — Ajustes de perfil e identidade da conta (Etapa 5)
+- **Data:** 2026-12-05
+- **Status:** Implementada
+- **Decisão:** adicionar campos opcionais no perfil do atleta (idade, tempo de experiência, situação de busca/contratação) e incluir `username` (@) no cadastro de usuário.
+- **Consequências:** melhora identificação na rede social e qualidade dos dados para recrutamento; requer migrations 003 e 004.
+
+## ADR-008 — Onboarding de preferências no cadastro (Etapa 6)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base)
+- **Decisão:** iniciar o cadastro pelo passo de preferências de conteúdo (tópicos, modalidades preferidas, palavras-chave de interesse e de ocultação), seguido pelo passo de dados da conta (nome, @username único, e-mail, tipo de perfil, senha).
+- **Consequências:** coleta dados para personalização de feed/recomendações; preferências ficam vinculadas ao usuário no banco. Nome pode se repetir; @username é único. Requer migration 005.

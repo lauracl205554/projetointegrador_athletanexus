@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AthletaNexus - rede social esportiva que conecta atletas, treinadores, olheiros, clubes e admiradores." />
+    <title>AthletaNexus | Conectando talentos do esporte</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="#" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+
+        <nav class="nav" id="menu-principal" aria-label="Navegação principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#como-funciona">Como funciona</a></li>
+            <li><a class="nav__link" href="#perfis">Perfis</a></li>
+            <li><a class="nav__link" href="#modalidades">Modalidades</a></li>
+            <li><a class="nav__link" href="/buscar-atletas.html">Buscar atletas</a></li>
+            <li><a class="nav__link" href="#oportunidades">Oportunidades</a></li>
+          </ul>
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/login.html">Entrar</a>
+            <a class="btn btn--primary" href="/cadastro.html">Criar conta</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <p class="eyebrow">Rede social do esporte de base</p>
+            <h1 id="hero-titulo" class="hero__title">
+              Talento não pode ficar <span class="text-highlight">invisível</span>.
+            </h1>
+            <p class="hero__text">
+              O AthletaNexus conecta atletas, treinadores, olheiros, clubes e admiradores.
+              Crie um perfil esportivo, mostre sua performance e encontre oportunidades reais.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="/cadastro.html">Começar agora</a>
+              <a class="btn btn--secondary" href="#como-funciona">Ver como funciona</a>
+            </div>
+            <div class="hero__stats" aria-label="Indicadores da plataforma">
+              <div class="stat">
+                <strong class="stat__value">5</strong>
+                <span class="stat__label">modalidades iniciais</span>
+              </div>
+              <div class="stat">
+                <strong class="stat__value">5</strong>
+                <span class="stat__label">tipos de perfil</span>
+              </div>
+              <div class="stat">
+                <strong class="stat__value">1</strong>
+                <span class="stat__label">ponte para oportunidades</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__panel" aria-label="Prévia do perfil de atleta">
+            <article class="profile-preview card">
+              <div class="profile-preview__header">
+                <div class="avatar" aria-hidden="true">JS</div>
+                <div>
+                  <p class="profile-preview__name">João Silva</p>
+                  <p class="profile-preview__meta">Atleta • Futebol • São Paulo/SP</p>
+                </div>
+                <span class="badge badge--success">Em busca de clube</span>
+              </div>
+              <div class="profile-preview__body">
+                <div class="preview-block">
+                  <p class="preview-block__label">Valências</p>
+                  <div class="tags">
+                    <span class="tag">Velocidade</span>
+                    <span class="tag">Passe</span>
+                    <span class="tag">Resistência</span>
+                  </div>
+                </div>
+                <div class="preview-block">
+                  <p class="preview-block__label">Objetivo esportivo</p>
+                  <p class="preview-block__text">Ingressar em categoria de base e disputar competições regionais.</p>
+                </div>
+                <div class="preview-grid">
+                  <div class="mini-metric">
+                    <span class="mini-metric__label">Posição</span>
+                    <strong class="mini-metric__value">Ponta</strong>
+                  </div>
+                  <div class="mini-metric">
+                    <span class="mini-metric__label">Vídeos</span>
+                    <strong class="mini-metric__value">3 destaques</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="como-funciona" aria-labelledby="como-funciona-titulo">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">Como funciona</p>
+            <h2 id="como-funciona-titulo" class="section__title">Do perfil à oportunidade, sem barreiras.</h2>
+            <p class="section__subtitle">Um fluxo simples para dar visibilidade ao talento e agilizar a descoberta por recrutadores.</p>
+          </div>
+          <div class="grid grid--3">
+            <article class="feature-card card">
+              <div class="feature-card__icon" aria-hidden="true">1</div>
+              <h3 class="feature-card__title">Crie seu perfil</h3>
+              <p class="feature-card__text">Cadastre dados pessoais, histórico esportivo, posições, valências e objetivos.</p>
+            </article>
+            <article class="feature-card card">
+              <div class="feature-card__icon" aria-hidden="true">2</div>
+              <h3 class="feature-card__title">Mostre sua performance</h3>
+              <p class="feature-card__text">Adicione vídeos de destaque e métricas para tornar seu potencial visível e confiável.</p>
+            </article>
+            <article class="feature-card card">
+              <div class="feature-card__icon" aria-hidden="true">3</div>
+              <h3 class="feature-card__title">Conecte-se</h3>
+              <p class="feature-card__text">Treinadores e olheiros encontram atletas por filtros técnicos e entram em contato.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="perfis" aria-labelledby="perfis-titulo">
+        <div class="container">
+          <div class="section__head section__head--row">
+            <div>
+              <p class="eyebrow">Para todo o ecossistema</p>
+              <h2 id="perfis-titulo" class="section__title">Um perfil para cada papel no esporte.</h2>
+            </div>
+            <p class="section__subtitle section__subtitle--limit">O AthletaNexus foi pensado para a realidade do esporte brasileiro.</p>
+          </div>
+          <div class="grid grid--5 profiles-grid">
+            <article class="profile-type card">
+              <h3 class="profile-type__title">Atletas</h3>
+              <p class="profile-type__text">Divulgam talento, histórico e objetivos para serem descobertos.</p>
+            </article>
+            <article class="profile-type card">
+              <h3 class="profile-type__title">Treinadores</h3>
+              <p class="profile-type__text">Buscam perfis compatíveis com sua metodologia e equipe.</p>
+            </article>
+            <article class="profile-type card">
+              <h3 class="profile-type__title">Olheiros</h3>
+              <p class="profile-type__text">Filtram por valências e encontram promessas com agilidade.</p>
+            </article>
+            <article class="profile-type card">
+              <h3 class="profile-type__title">Clubes</h3>
+              <p class="profile-type__text">Divulgam seletivas e fortalecem presença institucional.</p>
+            </article>
+            <article class="profile-type card">
+              <h3 class="profile-type__title">Admiradores</h3>
+              <p class="profile-type__text">Acompanham e apoiam atletas e equipes em evolução.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="modalidades" aria-labelledby="modalidades-titulo">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">Modalidades iniciais</p>
+            <h2 id="modalidades-titulo" class="section__title">Começamos onde a paixão já acontece.</h2>
+            <p class="section__subtitle">Arquitetura preparada para expansão para novas modalidades no futuro.</p>
+          </div>
+          <ul class="sports-list" aria-label="Lista de modalidades iniciais">
+            <li class="sport-pill">Basquete</li>
+            <li class="sport-pill">Vôlei de Quadra</li>
+            <li class="sport-pill">Futebol</li>
+            <li class="sport-pill">Futsal</li>
+            <li class="sport-pill">Handebol de Quadra</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="oportunidades" aria-labelledby="oportunidades-titulo">
+        <div class="container split">
+          <div>
+            <p class="eyebrow">Oportunidades</p>
+            <h2 id="oportunidades-titulo" class="section__title">Seletivas e vagas em um só lugar.</h2>
+            <p class="section__subtitle">Uma central para conectar talento a oportunidades, com informações claras e acessíveis.</p>
+            <ul class="check-list">
+              <li>Divulgação de seletivas e peneiras</li>
+              <li>Filtros por modalidade e perfil</li>
+              <li>Mais visibilidade para atletas de base</li>
+            </ul>
+          </div>
+          <div class="card opportunity-card" aria-label="Exemplo de oportunidade">
+            <p class="badge">Exemplo</p>
+            <h3 class="opportunity-card__title">Peneira Sub-17 — Futsal</h3>
+            <p class="opportunity-card__meta">Clube Horizonte • Belo Horizonte/MG</p>
+            <p class="opportunity-card__text">Busca por atletas de ala e pivô com boa tomada de decisão e resistência.</p>
+            <a class="btn btn--secondary btn--small" href="#conta">Quero me candidatar</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta section" id="conta" aria-labelledby="cta-titulo">
+        <div class="container cta__box">
+          <div>
+            <p class="eyebrow">Pronto para começar?</p>
+            <h2 id="cta-titulo" class="section__title">Crie sua presença no AthletaNexus.</h2>
+            <p class="section__subtitle">Base do projeto web pronta para evoluir com os módulos de perfil, busca e oportunidades.</p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--primary" href="/cadastro.html">Criar conta</a>
+            <a class="btn btn--ghost-light" href="/login.html">Entrar</a>
+          </div>
+          <p class="cta__feedback" id="cta-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">Projeto de TCC — Técnico em Desenvolvimento de Sistemas. Web • JavaScript • MySQL.</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Perfil público de atleta no AthletaNexus." />
+    <title>Perfil do atleta | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
+            <a class="btn btn--primary" href="/cadastro.html">Criar conta</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="public-profile-page">
+      <div class="container">
+        <p><a class="link" href="/buscar-atletas.html">← Voltar para busca</a></p>
+        <div id="profile-feedback" class="form__feedback" role="status" aria-live="polite" style="margin: 1rem 0;"></div>
+
+        <article id="profile-card" class="card profile-public" aria-live="polite">
+          <div class="profile-public__header">
+            <div class="avatar avatar--lg" id="profile-avatar" aria-hidden="true">A</div>
+            <div class="profile-public__head-main">
+              <p class="eyebrow">Perfil do atleta</p>
+              <h1 id="profile-name" class="profile-public__name">Carregando...</h1>
+              <p id="profile-meta" class="profile-public__meta"></p>
+              <div id="profile-badges" class="tags" style="margin-top:0.75rem;"></div>
+            </div>
+          </div>
+
+          <div class="profile-public__grid">
+            <section class="profile-block">
+              <h2 class="profile-block__title">Sobre</h2>
+              <p id="profile-bio" class="profile-block__text text-muted">-</p>
+            </section>
+            <section class="profile-block">
+              <h2 class="profile-block__title">Objetivo esportivo</h2>
+              <p id="profile-objetivo" class="profile-block__text">-</p>
+            </section>
+            <section class="profile-block">
+              <h2 class="profile-block__title">Dados esportivos</h2>
+              <dl class="data-list">
+                <div><dt>Modalidade</dt><dd id="p-modalidade">-</dd></div>
+                <div><dt>Posição</dt><dd id="p-posicao">-</dd></div>
+                <div><dt>Local</dt><dd id="p-local">-</dd></div>
+                <div><dt>Idade</dt><dd id="p-idade">-</dd></div>
+                <div><dt>Altura</dt><dd id="p-altura">-</dd></div>
+                <div><dt>Peso</dt><dd id="p-peso">-</dd></div>
+                <div><dt>Experiência</dt><dd id="p-experiencia">-</dd></div>
+                <div><dt>Disponibilidade</dt><dd id="p-situacao">-</dd></div>
+                <div><dt>Domínio</dt><dd id="p-pe">-</dd></div>
+              </dl>
+            </section>
+            <section class="profile-block">
+              <h2 class="profile-block__title">Qualificações</h2>
+              <p id="profile-qualificacoes" class="profile-block__text">-</p>
+            </section>
+          </div>
+
+          <section class="profile-block">
+            <h2 class="profile-block__title">Valências</h2>
+            <div id="profile-valencias" class="tags"></div>
+          </section>
+
+          <section class="profile-block">
+            <h2 class="profile-block__title">Métricas de performance</h2>
+            <div id="profile-metricas" class="metrics-grid"></div>
+          </section>
+
+          <section class="profile-block">
+            <h2 class="profile-block__title">Vídeos de destaque</h2>
+            <ul id="profile-videos" class="simple-list"></ul>
+          </section>
+
+          <section class="profile-block">
+            <h2 class="profile-block__title">Histórico esportivo</h2>
+            <ul id="profile-historico" class="simple-list"></ul>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/atleta-page.js"></script>
+  </body>
+</html>

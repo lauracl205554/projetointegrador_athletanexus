@@ -1,0 +1,26 @@
+import { defineConfig } from 'vite';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  server: {
+    port: 5173
+  },
+  preview: {
+    port: 4173
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        login: resolve(__dirname, 'login.html'),
+        cadastro: resolve(__dirname, 'cadastro.html'),
+        perfil: resolve(__dirname, 'perfil.html'),
+        buscarAtletas: resolve(__dirname, 'buscar-atletas.html'),
+        atleta: resolve(__dirname, 'atleta.html')
+      }
+    }
+  }
+});

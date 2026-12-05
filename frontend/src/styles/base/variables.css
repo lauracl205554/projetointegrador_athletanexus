@@ -1,0 +1,39 @@
+:root {
+  /* Cores */
+  --color-bg: #f6f8f6;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef4f0;
+  --color-primary: #14532d;
+  --color-primary-strong: #0f3f22;
+  --color-primary-soft: #dcefe4;
+  --color-accent: #d97706;
+  --color-text: #132018;
+  --color-text-muted: #526157;
+  --color-border: #d7e3db;
+  --color-focus: #1d4ed8;
+  --color-success: #166534;
+
+  /* Tipografia */
+  --font-sans: 'Manrope', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radius e sombra */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgba(19, 32, 24, 0.06);
+  --shadow-md: 0 10px 30px rgba(19, 32, 24, 0.08);
+
+  /* Layout */
+  --container: 1160px;
+  --transition: 180ms ease;
+}

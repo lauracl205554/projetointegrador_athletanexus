@@ -1,0 +1,100 @@
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card {
+  padding: 1.5rem;
+}
+.feature-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.feature-card__title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.feature-card__text {
+  color: var(--color-text-muted);
+}
+
+.profile-type {
+  padding: 1.25rem;
+  min-height: 140px;
+}
+.profile-type__title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.profile-type__text {
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #f3efe7;
+  color: #7a4b00;
+  width: fit-content;
+}
+.badge--success {
+  background: #e7f5ec;
+  color: var(--color-success);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tag {
+  padding: 0.35rem 0.65rem;
+  background: #f4f7f5;
+  border: 1px solid #e3eae6;
+  color: #33443b;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sport-pill {
+  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 700;
+  color: #23382d;
+  box-shadow: var(--shadow-sm);
+}
+
+.opportunity-card {
+  padding: 1.5rem;
+}
+.opportunity-card__title {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.35rem;
+}
+.opportunity-card__meta {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+.opportunity-card__text {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
