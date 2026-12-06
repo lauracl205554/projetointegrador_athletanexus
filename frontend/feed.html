@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Feed esportivo do AthletaNexus." />
+    <title>Feed | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/oportunidades.html">Oportunidades</a>
+            <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
+            <a class="btn btn--ghost" href="/matches.html">Matches</a>
+            <a class="btn btn--primary" href="/perfil.html" id="nav-auth-link">Meu perfil</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="search-page">
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">Comunidade</p>
+          <h1 class="section__title">Feed esportivo</h1>
+          <p class="section__subtitle" id="feed-subtitle">Publicações da comunidade. Entre para publicar e ver um feed mais personalizado.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap:1rem; align-items:start;" class="feed-layout">
+          <section class="card" style="padding:1rem;" aria-labelledby="criar-post-titulo">
+            <h2 id="criar-post-titulo" style="font-size:1.1rem; margin-bottom:.35rem;">Criar publicação</h2>
+            <p class="text-muted" style="margin-bottom:1rem; font-size:.92rem;">Compartilhe treino, dica, bastidores, oportunidade ou conteúdo educativo.</p>
+
+            <form id="post-form" class="form" novalidate>
+              <div class="field">
+                <label class="field__label" for="conteudo">O que você quer compartilhar? *</label>
+                <textarea class="field__input field__input--textarea" id="conteudo" name="conteudo" rows="5" maxlength="1000" placeholder="Ex.: Treino de finalização hoje. Foco em posicionamento e tomada de decisão."></textarea>
+                <p class="field__hint">Máximo 1000 caracteres.</p>
+                <p class="field__error" id="erro-conteudo"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="topico">Tópico (opcional)</label>
+                <select class="field__input" id="topico" name="topico">
+                  <option value="">Sem tópico</option>
+                  <option value="conteudo_educativo">Conteúdo educativo</option>
+                  <option value="treinos">Treinos</option>
+                  <option value="jogadas">Jogadas</option>
+                  <option value="atletas_famosos">Atletas famosos</option>
+                  <option value="assuntos_atuais">Assuntos atuais</option>
+                  <option value="acessibilidade_esporte">Acessibilidade no esporte</option>
+                  <option value="saude">Saúde</option>
+                  <option value="jogos_partidas">Jogos/partidas</option>
+                  <option value="bastidores">Bastidores</option>
+                  <option value="nutricao">Nutrição</option>
+                  <option value="preparacao_fisica">Preparação física</option>
+                  <option value="peneiras_seletivas">Peneiras/seletivas</option>
+                </select>
+                <p class="field__error" id="erro-topico"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="modalidadeId">Modalidade (opcional)</label>
+                <select class="field__input" id="modalidadeId" name="modalidadeId">
+                  <option value="">Sem modalidade</option>
+                </select>
+                <p class="field__error" id="erro-modalidadeId"></p>
+              </div>
+
+              <p class="form__feedback" id="post-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn--primary" id="btn-publicar-post">Publicar</button>
+            </form>
+          </section>
+
+          <section aria-label="Publicações do feed">
+            <div class="results-bar" style="margin-top:0;">
+              <p id="feed-info" class="results-info">Carregando feed...</p>
+            </div>
+            <div id="feed-feedback" class="form__feedback" role="status" aria-live="polite"></div>
+            <div id="feed-list" class="results-grid" style="grid-template-columns:1fr;"></div>
+            <div style="margin-top:1rem; display:flex; justify-content:center;">
+              <button type="button" class="btn btn--secondary" id="btn-load-more">Carregar mais</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/feed-page.js"></script>
+  </body>
+</html>

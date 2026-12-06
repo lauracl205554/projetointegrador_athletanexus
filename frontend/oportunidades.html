@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Encontre e publique oportunidades esportivas no AthletaNexus." />
+    <title>Oportunidades | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/feed.html">Feed</a>
+            <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
+            <a class="btn btn--ghost" href="/matches.html" id="nav-matches-link">Matches</a>
+            <a class="btn btn--ghost" href="/verificacao.html" id="nav-verif-link">Verificação</a>
+            <a class="btn btn--primary" href="/perfil.html" id="nav-profile-link">Meu perfil</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="search-page">
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">RF3 • Oportunidades</p>
+          <h1 class="section__title">Seletivas e oportunidades esportivas</h1>
+          <p class="section__subtitle">Encontre peneiras, seletivas e vagas. Clubes, treinadores e olheiros verificados podem publicar.</p>
+        </div>
+
+        <section class="card search-filters" aria-labelledby="filtros-oportunidades">
+          <h2 id="filtros-oportunidades" class="visually-hidden">Filtros de oportunidades</h2>
+          <form id="filtros-form" class="filters-form">
+            <div class="filters-grid">
+              <label class="field">
+                <span class="field__label">Busca</span>
+                <input class="field__input" id="q" name="q" type="search" placeholder="Título, descrição, público-alvo..." />
+              </label>
+              <label class="field">
+                <span class="field__label">Modalidade</span>
+                <select class="field__input" id="modalidadeId" name="modalidadeId">
+                  <option value="">Todas</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">UF</span>
+                <input class="field__input" id="estado" name="estado" type="text" maxlength="2" placeholder="SP" />
+              </label>
+              <label class="field">
+                <span class="field__label">Cidade</span>
+                <input class="field__input" id="cidade" name="cidade" type="text" placeholder="Cidade" />
+              </label>
+              <label class="field">
+                <span class="field__label">Tipo</span>
+                <select class="field__input" id="tipo" name="tipo">
+                  <option value="">Todos</option>
+                  <option value="seletiva">Seletiva</option>
+                  <option value="peneira">Peneira</option>
+                  <option value="vaga">Vaga</option>
+                  <option value="competicao">Competição</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Status</span>
+                <select class="field__input" id="status" name="status">
+                  <option value="aberta">Abertas</option>
+                  <option value="todas">Todas</option>
+                  <option value="encerrada">Encerradas</option>
+                  <option value="cancelada">Canceladas</option>
+                </select>
+              </label>
+            </div>
+            <div class="filters-actions">
+              <button type="submit" class="btn btn--primary">Buscar</button>
+              <button type="button" class="btn btn--secondary" id="btn-limpar">Limpar</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="results-bar">
+          <p id="results-info" class="results-info" aria-live="polite">Carregando oportunidades...</p>
+        </div>
+        <div id="page-feedback" class="form__feedback" role="status" aria-live="polite"></div>
+
+        <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:1rem; align-items:start;" class="opp-layout">
+          <section id="results-list" class="results-grid" style="grid-template-columns:1fr;" aria-label="Lista de oportunidades"></section>
+
+          <aside class="card" style="padding:1rem; position:sticky; top:1rem;" aria-labelledby="publicar-titulo">
+            <p class="eyebrow">Publicar</p>
+            <h2 id="publicar-titulo" style="font-size:1.1rem; margin-bottom:.25rem;">Nova oportunidade</h2>
+            <p class="text-muted" style="margin-bottom:1rem; font-size:.92rem;" id="publish-hint">Para publicar, entre como clube, treinador ou olheiro e envie a verificação.</p>
+
+            <form id="publish-form" class="form" novalidate>
+              <div class="field">
+                <label class="field__label" for="titulo">Título *</label>
+                <input class="field__input" id="titulo" name="titulo" type="text" maxlength="160" placeholder="Ex.: Peneira Sub-17 Futebol" />
+                <p class="field__error" id="erro-titulo"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="descricao">Descrição *</label>
+                <textarea class="field__input field__input--textarea" id="descricao" name="descricao" rows="4" placeholder="Descreva a oportunidade, requisitos e como participar."></textarea>
+                <p class="field__error" id="erro-descricao"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="requisitos">Requisitos (opcional)</label>
+                <textarea class="field__input field__input--textarea" id="requisitos" name="requisitos" rows="2" placeholder="Idade, posição, documentos etc."></textarea>
+              </div>
+              <div class="field">
+                <label class="field__label" for="tipoPub">Tipo</label>
+                <select class="field__input" id="tipoPub" name="tipo">
+                  <option value="seletiva">Seletiva</option>
+                  <option value="peneira">Peneira</option>
+                  <option value="vaga">Vaga</option>
+                  <option value="competicao">Competição</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="modalidadePub">Modalidade</label>
+                <select class="field__input" id="modalidadePub" name="modalidadeId">
+                  <option value="">Selecione...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="publicoAlvo">Público-alvo</label>
+                <input class="field__input" id="publicoAlvo" name="publicoAlvo" type="text" placeholder="Ex.: Atletas sub-17, goleiras..." />
+              </div>
+              <div class="field">
+                <label class="field__label" for="cidadePub">Cidade</label>
+                <input class="field__input" id="cidadePub" name="cidade" type="text" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="estadoPub">UF</label>
+                <input class="field__input" id="estadoPub" name="estado" type="text" maxlength="2" placeholder="SP" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="dataInicio">Data início</label>
+                <input class="field__input" id="dataInicio" name="dataInicio" type="date" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="dataFim">Data fim</label>
+                <input class="field__input" id="dataFim" name="dataFim" type="date" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="linkContato">Link de contato/inscrição</label>
+                <input class="field__input" id="linkContato" name="linkContato" type="url" placeholder="https://..." />
+                <p class="field__error" id="erro-linkContato"></p>
+              </div>
+              <p class="form__feedback" id="publish-feedback" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn--primary" id="btn-publicar">Publicar oportunidade</button>
+            </form>
+          </aside>
+        </div>
+
+        <nav class="pagination" aria-label="Paginação">
+          <button type="button" class="btn btn--secondary btn--small" id="prev-page">Anterior</button>
+          <span id="page-info" class="pagination__info">Página 1</span>
+          <button type="button" class="btn btn--secondary btn--small" id="next-page">Próxima</button>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/oportunidades-page.js"></script>
+  </body>
+</html>

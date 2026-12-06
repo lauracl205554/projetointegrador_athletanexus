@@ -1,6 +1,7 @@
 import { createHttpError } from '../utils/httpError.js';
 import { searchAthletes, findPublicAthleteProfileById } from '../repositories/athleteSearchRepository.js';
 import { listProfileHistorico, listProfileMetrics, listProfileValencias, listProfileVideos } from '../repositories/athleteProfileRepository.js';
+import { findBlock } from '../repositories/blockRepository.js';
 
 const UF_SET = new Set(['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO']);
 
@@ -41,10 +42,10 @@ function mapDbError(error) {
   return error;
 }
 
-export async function searchAthleteProfiles(queryParams) {
+export async function searchAthleteProfiles(queryParams, viewerId = null) {
   const filters = parseAthleteSearchFilters(queryParams);
   try {
-    const result = await searchAthletes(filters);
+    const result = await searchAthletes(filters, viewerId);
     const totalPages = Math.max(1, Math.ceil(result.total / filters.limit));
     return {
       items: result.items,
@@ -71,7 +72,7 @@ export async function searchAthleteProfiles(queryParams) {
   }
 }
 
-export async function getPublicAthleteProfile(atletaId) {
+export async function getPublicAthleteProfile(atletaId, viewerId = null) {
   const id = Number(atletaId);
   if (!Number.isInteger(id) || id <= 0) {
     throw createHttpError(400, 'ID de atleta inválido.');
@@ -79,6 +80,20 @@ export async function getPublicAthleteProfile(atletaId) {
   try {
     const row = await findPublicAthleteProfileById(id);
     if (!row) throw createHttpError(404, 'Perfil de atleta não encontrado.');
+
+    // Se viewer autenticado, bloqueia acesso quando houver bloqueio em qualquer direção.
+    if (viewerId && viewerId !== row.usuario_id) {
+      const [blockedByMe, blockedMe] = await Promise.all([
+        findBlock(viewerId, row.usuario_id),
+        findBlock(row.usuario_id, viewerId),
+      ]);
+      if (blockedMe) {
+        throw createHttpError(403, 'Este perfil não está disponível.', { usuarioId: row.usuario_id, blockedByMe: false, blockedMe: true });
+      }
+      if (blockedByMe) {
+        throw createHttpError(403, 'Você bloqueou este usuário. Desbloqueie para ver o perfil.', { usuarioId: row.usuario_id, blockedByMe: true, blockedMe: false });
+      }
+    }
 
     const [videos, metricas, valencias, historico] = await Promise.all([
       listProfileVideos(row.id),

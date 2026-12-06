@@ -54,3 +54,21 @@
 - **Status:** Implementada (base)
 - **Decisão:** iniciar o cadastro pelo passo de preferências de conteúdo (tópicos, modalidades preferidas, palavras-chave de interesse e de ocultação), seguido pelo passo de dados da conta (nome, @username único, e-mail, tipo de perfil, senha).
 - **Consequências:** coleta dados para personalização de feed/recomendações; preferências ficam vinculadas ao usuário no banco. Nome pode se repetir; @username é único. Requer migration 005.
+
+## ADR-009 — Bloqueio de usuários (Etapa 7)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base)
+- **Decisão:** implementar bloqueio no estilo Instagram com tabela `usuario_bloqueios` (par único bloqueador/bloqueado), APIs autenticadas para bloquear/desbloquear/listar e aplicação imediata da regra de privacidade na descoberta/perfil público de atletas para usuários autenticados.
+- **Consequências:** perfis bloqueados em qualquer direção deixam de aparecer na busca e ficam indisponíveis no acesso direto (quando autenticado). A regra deve ser reutilizada nas próximas features (chat, feed, matches, recomendações). Requer migration 006.
+
+## ADR-010 — Matches por interesse (Etapa 8)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base)
+- **Decisão:** implementar matches como fluxo de interesse (recrutador envia, atleta aceita/recusa) na tabela `matches_interesses`, com APIs autenticadas e UI de acompanhamento.
+- **Consequências:** cria conexão inicial entre oferta e talento sem chat obrigatório; bloqueio impede interação; próximo passo natural é abrir conversa/chat após match aceito e integrar com oportunidades. Requer migration 007.
+
+## ADR-011 — Verificação anti-golpe e RF3 oportunidades (Etapa 9)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base MVP)
+- **Decisão:** adicionar verificação de identidade/organização (CPF/CNPJ) com status (`pendente/verificado/rejeitado`) e aplicar como **obrigatória para ações de recrutamento/publicação**, mantendo **opcional no perfil** para atletas/olheiros/treinadores. Clubes formais publicam com CNPJ; times amadores com CPF.
+- **Consequências:** reduz risco de golpes e aumenta confiança; no MVP a validação é de formato/consistência + fluxo de submissão (sem integração governamental). RF3 (oportunidades) passa a ter publicação/listagem com autor e filtros. Requer migrations 008 e 009.

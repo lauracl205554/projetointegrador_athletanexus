@@ -74,6 +74,72 @@ AthletaNexusWeb/
 - Validação/sanitização de preferências no backend (limites, normalização, tópicos permitidos)
 - Base pronta para personalização futura de feed e recomendações
 
+## Requisitos implementados na Etapa 7 (bloqueio de usuários)
+- Migration `006_usuario_bloqueios.sql` (tabela de bloqueios com unicidade por par e FKs)
+- API autenticada de bloqueio:
+  - `POST /api/users/:id/block` (bloquear)
+  - `DELETE /api/users/:id/block` (desbloquear)
+  - `GET /api/users/blocked` (listar meus bloqueios)
+  - `GET /api/users/:id/block-status` (status de bloqueio entre usuários, com auth opcional)
+- Regras de privacidade (base tipo Instagram) aplicadas na busca/perfil público de atletas para usuários autenticados:
+  - perfis bloqueados (em qualquer direção) não aparecem na busca
+  - acesso direto ao perfil bloqueado retorna indisponibilidade
+- Frontend:
+  - botão Bloquear/Desbloquear no perfil público (`atleta.html`)
+  - página `bloqueios.html` para gerenciar usuários bloqueados
+
+## Requisitos implementados na Etapa 8 (matches — núcleo)
+- Migration `007_matches_interesses.sql` (interesses/matches entre recrutador e atleta, com status e unicidade por par)
+- API autenticada de matches:
+  - `POST /api/matches/interests` (recrutador envia interesse para atleta)
+  - `GET /api/matches` (lista matches/interesses do usuário logado; visão atleta ou recrutador)
+  - `POST /api/matches/:id/accept` (atleta aceita -> match)
+  - `POST /api/matches/:id/reject` (atleta recusa)
+  - `GET /api/matches/status?atletaUsuarioId=...` (status para UI do perfil)
+- Regras de negócio:
+  - apenas `treinador/olheiro/clube` enviam interesse; apenas `atleta` responde
+  - bloqueio em qualquer direção impede envio/resposta e oculta listagens
+  - evita duplicidade (par único); interesse recusado pode ser reenviado
+- Frontend:
+  - botão **Demonstrar interesse** no perfil público do atleta (para recrutadores)
+  - página `matches.html` (visão do atleta: aceitar/recusar; visão do recrutador: acompanhar status)
+
+## Requisitos implementados na Etapa 9 (RF3 oportunidades + verificação anti-golpe)
+- **Verificação de conta (anti-golpe / confiança):**
+  - Migration `008_usuario_verificacoes.sql` (`cpf/cnpj`, tipo de organização, status pendente/verificado/rejeitado)
+  - API: `GET /api/verifications/me`, `POST /api/verifications/me`
+  - Regras:
+    - **Atleta / Olheiro / Treinador:** verificação opcional no perfil, mas **obrigatória para atuar procurando/contratando** (ex.: enviar interesse, publicar oportunidade)
+    - **Clube formal:** CNPJ obrigatório para publicar
+    - **Time amador:** CPF suficiente para publicar (CNPJ também aceito se houver)
+- **RF3 Oportunidades/Seletivas (núcleo):**
+  - Migration `009_oportunidades_rf3_ajustes.sql` (requisitos, público-alvo, link de contato)
+  - API:
+    - `GET /api/opportunities` (lista/filtros públicos)
+    - `GET /api/opportunities/:id` (detalhe)
+    - `POST /api/opportunities` (publicar; auth + perfil permitido + verificação obrigatória)
+    - `GET /api/opportunities/mine` (minhas publicações)
+    - `PATCH /api/opportunities/:id/status` (abrir/encerrar/cancelar)
+- Frontend:
+  - `verificacao.html` (envio/consulta de verificação)
+  - `oportunidades.html` (filtros/listagem + formulário de publicação)
+  - navegação atualizada (home/perfil) para Oportunidades e Verificação
+  - mensagens orientando quando a verificação é obrigatória para a ação
+
+## Requisitos implementados na Etapa 10 (Feed básico + recomendações iniciais)
+- Migration `010_feed_posts.sql` (`posts` + `post_curtidas`)
+- API de feed:
+  - `GET /api/posts` (lista feed; auth opcional)
+  - `POST /api/posts` (criar publicação; auth)
+  - `POST /api/posts/:id/like` (curtir/descurtir; auth)
+- Regras aplicadas:
+  - bloqueio em qualquer direção oculta posts de usuários bloqueados (quando autenticado)
+  - palavras-chave de “ocultar” (preferências) filtram posts no feed
+  - personalização inicial por preferências (tópicos/modalidades/palavras de interesse) com score simples de relevância
+- Frontend:
+  - `feed.html` + `feed-page.js` (criar post, listar feed, curtir, carregar mais)
+  - links de navegação para o Feed (home/perfil/busca/oportunidades)
+
 ## Como rodar localmente
 
 ### 1) Pré-requisitos
@@ -105,9 +171,18 @@ npm run dev
 O frontend sobe por padrão em: `http://localhost:5173`
 
 ### 4) Banco de dados (MySQL)
-Aplicar a migration inicial:
+Aplicar as migrations na ordem:
 ```bash
 mysql -u root -p < database/migrations/001_init.sql
+mysql -u root -p < database/migrations/002_perfil_atleta_valencias.sql
+mysql -u root -p < database/migrations/003_perfil_atleta_campos_disponibilidade.sql
+mysql -u root -p < database/migrations/004_usuario_username.sql
+mysql -u root -p < database/migrations/005_preferencias_usuario.sql
+mysql -u root -p < database/migrations/006_usuario_bloqueios.sql
+mysql -u root -p < database/migrations/007_matches_interesses.sql
+mysql -u root -p < database/migrations/008_usuario_verificacoes.sql
+mysql -u root -p < database/migrations/009_oportunidades_rf3_ajustes.sql
+mysql -u root -p < database/migrations/010_feed_posts.sql
 ```
 
 Mais detalhes em `database/README.md`.
@@ -120,5 +195,6 @@ Mais detalhes em `database/README.md`.
 ## Observações importantes
 - Não há segredos hardcoded; use `.env` (baseado em `.env.example`).
 - O health check da API não depende do banco para facilitar o setup inicial.
-- Para cadastro/login funcionar, o MySQL deve estar rodando e a migration `database/migrations/001_init.sql` aplicada.
-- Próximas etapas (mediante aprovação): RF1 (perfil atleta completo), RF2 (busca/filtros), RF3 (oportunidades), chat, recomendações e feed.
+- Para cadastro/login funcionar, o MySQL deve estar rodando e as migrations aplicadas (mínimo `001` a `010` para recursos atuais).
+- A verificação (CPF/CNPJ) é uma camada anti-golpe do MVP (validação de formato + status pendente). A confirmação oficial do documento pode ser evoluída em etapa futura.
+- Próximas etapas (mediante aprovação): chat (mensagens/matches) e evolução das recomendações/feed (ranking mais avançado, comentários, notificações).

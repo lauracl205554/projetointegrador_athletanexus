@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verificação de conta para segurança no AthletaNexus." />
+    <title>Verificação da conta | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/oportunidades.html">Oportunidades</a>
+            <a class="btn btn--ghost" href="/matches.html">Matches</a>
+            <a class="btn btn--ghost" href="/perfil.html">Meu perfil</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="auth-page">
+      <div class="container auth-layout">
+        <section class="auth-card card" aria-labelledby="verificacao-titulo">
+          <p class="eyebrow">Segurança e confiança</p>
+          <h1 id="verificacao-titulo" class="auth-title">Verificação da conta</h1>
+          <p class="auth-subtitle" id="verification-subtitle">Ajude a reduzir golpes e perfis falsos. A verificação pode ser opcional no perfil, mas é obrigatória para ações de recrutamento/publicação.</p>
+
+          <div id="verification-status-box" class="card" style="padding:1rem; margin-bottom:1rem; background:#f8faf9;">
+            <p class="text-muted" id="verification-status-text">Carregando status...</p>
+          </div>
+
+          <form id="verification-form" class="form" novalidate>
+            <div class="field" id="field-tipoOrganizacao-wrap">
+              <label class="field__label" for="tipoOrganizacao">Tipo de conta/organização</label>
+              <select class="field__input" id="tipoOrganizacao" name="tipoOrganizacao">
+                <option value="pessoa_fisica">Pessoa física</option>
+                <option value="clube_formal">Clube formal (CNPJ)</option>
+                <option value="time_amador">Time amador (CPF)</option>
+              </select>
+              <p class="field__hint">Para clube formal use CNPJ. Para time amador, CPF é suficiente.</p>
+              <p class="field__error" id="erro-tipoOrganizacao"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="nomeLegal">Nome legal / Razão social (opcional)</label>
+              <input class="field__input" id="nomeLegal" name="nomeLegal" type="text" maxlength="160" placeholder="Nome completo ou razão social" />
+              <p class="field__error" id="erro-nomeLegal"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="tipoDocumento">Tipo de documento</label>
+              <select class="field__input" id="tipoDocumento" name="tipoDocumento">
+                <option value="cpf">CPF</option>
+                <option value="cnpj">CNPJ</option>
+              </select>
+              <p class="field__error" id="erro-tipoDocumento"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="documentoNumero">Número do documento</label>
+              <input class="field__input" id="documentoNumero" name="documentoNumero" type="text" inputmode="numeric" placeholder="Digite apenas números ou com máscara" />
+              <p class="field__hint">Usamos validação de formato para reduzir golpes. Em produção, isso pode evoluir para verificação oficial.</p>
+              <p class="field__error" id="erro-documentoNumero"></p>
+            </div>
+
+            <p class="form__feedback" id="form-feedback" role="status" aria-live="polite"></p>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit" id="btn-verificar">Enviar verificação</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="auth-aside" aria-label="Regras de verificação">
+          <div class="auth-aside__box">
+            <h2 class="auth-aside__title">Quando é obrigatória?</h2>
+            <ul class="check-list">
+              <li><strong>Atletas:</strong> opcional (CPF ou CNPJ, se aplicável).</li>
+              <li><strong>Olheiros e treinadores:</strong> opcional no perfil, mas obrigatória para procurar/contratar (enviar interesses e publicar oportunidades).</li>
+              <li><strong>Clubes formais:</strong> CNPJ obrigatório para publicar.</li>
+              <li><strong>Times amadores:</strong> CPF é suficiente para publicar.</li>
+            </ul>
+            <p class="auth-aside__text" style="margin-top:1rem;">Status "pendente" significa que o documento foi enviado e validado no formato. A confirmação final pode ser evoluída em etapas futuras.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/verificacao-page.js"></script>
+  </body>
+</html>

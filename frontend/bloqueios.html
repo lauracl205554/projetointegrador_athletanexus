@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gerencie usuários bloqueados no AthletaNexus." />
+    <title>Usuários bloqueados | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/matches.html">Matches</a>
+            <a class="btn btn--ghost" href="/perfil.html">Meu perfil</a>
+            <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="search-page">
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">Privacidade e segurança</p>
+          <h1 class="section__title">Usuários bloqueados</h1>
+          <p class="section__subtitle">Quando você bloqueia alguém, o perfil e a interação ficam indisponíveis entre vocês (regra tipo Instagram, aplicada gradualmente nas funcionalidades).</p>
+        </div>
+
+        <div id="blocks-feedback" class="form__feedback" role="status" aria-live="polite"></div>
+        <section class="card" style="padding:1rem;">
+          <div id="blocks-list" class="simple-list" aria-label="Lista de usuários bloqueados">
+            <p class="text-muted">Carregando...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/bloqueios-page.js"></script>
+  </body>
+</html>

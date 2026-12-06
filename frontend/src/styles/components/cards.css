@@ -56,6 +56,16 @@
   color: var(--color-success);
 }
 
+.badge--warn {
+  background: #fff7e6;
+  color: #a15c00;
+}
+
+.badge--danger {
+  background: #fdecec;
+  color: #b42318;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;

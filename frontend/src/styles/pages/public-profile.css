@@ -1,6 +1,8 @@
 .public-profile-page { padding: 2rem 0 3rem; }
 .profile-public { padding: 1.5rem; }
 .profile-public__header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.public-profile__actions { margin-left: auto; display: flex; gap: 0.5rem; align-items: flex-start; flex-wrap: wrap; justify-content: flex-end; }
+#block-feedback { margin: 0 0 0.75rem; }
 .avatar--lg { width: 68px; height: 68px; font-size: 1.2rem; }
 .profile-public__name { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.25rem; }
 .profile-public__meta { color: var(--color-text-muted); }
@@ -18,4 +20,4 @@
 .simple-list__item:last-child { border-bottom: 0; padding-bottom: 0; }
 .simple-list__item--stack { flex-direction: column; justify-content: flex-start; }
 @media (max-width: 900px) { .profile-public__grid, .data-list { grid-template-columns: 1fr; } .metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 640px) { .profile-public__header { flex-direction: column; } .metrics-grid { grid-template-columns: 1fr; } .simple-list__item { flex-direction: column; } }
+@media (max-width: 640px) { .profile-public__header { flex-direction: column; } .public-profile__actions { margin-left: 0; width: 100%; } .public-profile__actions .btn { width: 100%; } .metrics-grid { grid-template-columns: 1fr; } .simple-list__item { flex-direction: column; } }

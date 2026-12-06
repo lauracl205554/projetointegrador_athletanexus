@@ -16,6 +16,11 @@ mysql -u root -p < database/migrations/002_perfil_atleta_valencias.sql
 mysql -u root -p < database/migrations/003_perfil_atleta_campos_disponibilidade.sql
 mysql -u root -p < database/migrations/004_usuario_username.sql
 mysql -u root -p < database/migrations/005_preferencias_usuario.sql
+mysql -u root -p < database/migrations/006_usuario_bloqueios.sql
+mysql -u root -p < database/migrations/007_matches_interesses.sql
+mysql -u root -p < database/migrations/008_usuario_verificacoes.sql
+mysql -u root -p < database/migrations/009_oportunidades_rf3_ajustes.sql
+mysql -u root -p < database/migrations/010_feed_posts.sql
 ```
 
 No Windows (PowerShell), se o comando `mysql` não estiver no PATH, use o caminho completo da instalação do MySQL.
@@ -36,6 +41,35 @@ No Windows (PowerShell), se o comando `mysql` não estiver no PATH, use o caminh
   - Futebol
   - Futsal
   - Handebol de Quadra
+
+## O que a migration 006 cria
+- Tabela `usuario_bloqueios` para bloquear usuários (regra tipo Instagram, base)
+  - par único (`bloqueador_id`, `bloqueado_id`) para evitar duplicidade
+  - índices por bloqueador/bloqueado para consultas
+  - FKs com `ON DELETE CASCADE` vinculadas a `usuarios`
+
+## O que a migration 007 cria
+- Tabela `matches_interesses` para interesses/matches entre recrutadores e atletas
+  - recrutador envia interesse para atleta (`pendente`)
+  - atleta pode aceitar (`aceito` = match) ou recusar (`recusado`)
+  - par único (`recrutador_usuario_id`, `atleta_usuario_id`) para evitar duplicidade
+  - índices para listagem por atleta/recrutador e status
+  - FKs com `ON DELETE CASCADE` vinculadas a `usuarios`
+
+## O que a migration 008 cria
+- Tabela `usuario_verificacoes` (anti-golpe / confiança)
+  - documento (`cpf`/`cnpj`), tipo de organização (`pessoa_fisica`, `clube_formal`, `time_amador`)
+  - status (`nao_enviado`, `pendente`, `verificado`, `rejeitado`)
+  - vínculo 1:1 com `usuarios`
+
+## O que a migration 009 ajusta
+- Ajustes na tabela `oportunidades` para RF3:
+  - `requisitos`, `publico_alvo`, `link_contato`
+- Observação: `clube_usuario_id` é usado como autor da oportunidade (clube/treinador/olheiro) no backend.
+
+## O que a migration 010 cria
+- `posts` (feed social): autor, conteúdo, tópico, modalidade, timestamps
+- `post_curtidas` (curtidas): relação usuário-post com unicidade por par
 
 ## Convenções
 - Nomes em `snake_case`

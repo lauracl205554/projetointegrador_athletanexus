@@ -19,7 +19,12 @@ export default defineConfig({
         cadastro: resolve(__dirname, 'cadastro.html'),
         perfil: resolve(__dirname, 'perfil.html'),
         buscarAtletas: resolve(__dirname, 'buscar-atletas.html'),
-        atleta: resolve(__dirname, 'atleta.html')
+        atleta: resolve(__dirname, 'atleta.html'),
+        bloqueios: resolve(__dirname, 'bloqueios.html'),
+        matches: resolve(__dirname, 'matches.html'),
+        verificacao: resolve(__dirname, 'verificacao.html'),
+        oportunidades: resolve(__dirname, 'oportunidades.html'),
+        feed: resolve(__dirname, 'feed.html')
       }
     }
   }

@@ -115,7 +115,8 @@ async function runSearch() {
   try {
     const filters = readFiltersFromForm();
     const qs = buildQuery(filters);
-    const data = await apiRequest(`/athletes?${qs}`);
+    // Envia auth quando existir token para aplicar regras de privacidade/bloqueio.
+    const data = await apiRequest(`/athletes?${qs}`, { auth: true });
     renderResults(data);
   } catch (error) {
     byId('results-list').innerHTML = '';
