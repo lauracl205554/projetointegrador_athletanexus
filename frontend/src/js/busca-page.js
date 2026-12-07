@@ -1,5 +1,7 @@
-import '../styles/main.css';
+﻿import '../styles/main.css';
 import { apiRequest } from './api.js';
+import { startUnreadBadgePolling } from './notifications-ui.js';
+import { getToken } from './auth-storage.js';
 
 function byId(id) { return document.getElementById(id); }
 function setYear() { const el = byId('ano-atual'); if (el) el.textContent = String(new Date().getFullYear()); }
@@ -45,12 +47,12 @@ function escapeHtml(str) {
 }
 
 function renderAthleteCard(item) {
-  const local = [item.cidade, item.estado].filter(Boolean).join('/') || 'Local não informado';
-  const modalidade = item.modalidade?.nome || 'Modalidade não informada';
-  const objetivo = item.objetivoEsportivo ? escapeHtml(item.objetivoEsportivo) : 'Objetivo esportivo ainda não preenchido.';
-  const posicao = item.posicaoPrincipal ? escapeHtml(item.posicaoPrincipal) : 'Posição não informada';
-  const valencias = (item.valencias || []).map(v => `<span class="tag">${escapeHtml(v.nome)}</span>`).join('') || '<span class="text-muted">Sem valências cadastradas</span>';
-  const badge = item.disponivelParaTestes ? '<span class="badge badge--success">Disponível para testes</span>' : '';
+  const local = [item.cidade, item.estado].filter(Boolean).join('/') || 'Local nÃ£o informado';
+  const modalidade = item.modalidade?.nome || 'Modalidade nÃ£o informada';
+  const objetivo = item.objetivoEsportivo ? escapeHtml(item.objetivoEsportivo) : 'Objetivo esportivo ainda nÃ£o preenchido.';
+  const posicao = item.posicaoPrincipal ? escapeHtml(item.posicaoPrincipal) : 'PosiÃ§Ã£o nÃ£o informada';
+  const valencias = (item.valencias || []).map(v => `<span class="tag">${escapeHtml(v.nome)}</span>`).join('') || '<span class="text-muted">Sem valÃªncias cadastradas</span>';
+  const badge = item.disponivelParaTestes ? '<span class="badge badge--success">DisponÃ­vel para testes</span>' : '';
 
   return `
     <article class="card athlete-card">
@@ -58,7 +60,7 @@ function renderAthleteCard(item) {
         <div class="avatar" aria-hidden="true">${escapeHtml((item.nome || 'A').trim().charAt(0).toUpperCase())}</div>
         <div style="flex:1;">
           <h3 class="athlete-card__name">${escapeHtml(item.nome)}</h3>
-          <p class="athlete-card__meta">${escapeHtml(modalidade)} • ${escapeHtml(posicao)}</p>
+          <p class="athlete-card__meta">${escapeHtml(modalidade)} â€¢ ${escapeHtml(posicao)}</p>
           <p class="athlete-card__meta">${escapeHtml(local)}</p>
         </div>
       </div>
@@ -81,7 +83,7 @@ function renderResults(data) {
   const { items, pagination } = data;
   state.totalPages = pagination.totalPages || 1;
   info.textContent = `${pagination.total} atleta(s) encontrado(s)`;
-  pageInfo.textContent = `Página ${pagination.page} de ${pagination.totalPages}`;
+  pageInfo.textContent = `PÃ¡gina ${pagination.page} de ${pagination.totalPages}`;
 
   if (!items || items.length === 0) {
     renderEmpty();
@@ -104,7 +106,7 @@ async function loadModalidades() {
       select.appendChild(opt);
     });
   } catch {
-    // filtro de modalidade é opcional; busca segue funcionando
+    // filtro de modalidade Ã© opcional; busca segue funcionando
   }
 }
 
@@ -120,7 +122,7 @@ async function runSearch() {
     renderResults(data);
   } catch (error) {
     byId('results-list').innerHTML = '';
-    byId('results-info').textContent = 'Não foi possível carregar os atletas.';
+    byId('results-info').textContent = 'NÃ£o foi possÃ­vel carregar os atletas.';
     feedback.textContent = error.message || 'Erro ao buscar atletas.';
     feedback.dataset.type = 'error';
   }
@@ -149,6 +151,7 @@ function bindEvents() {
 
 async function init() {
   setYear();
+  if (getToken()) startUnreadBadgePolling();
   bindEvents();
   await loadModalidades();
   await runSearch();
@@ -156,3 +159,4 @@ async function init() {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+

@@ -140,6 +140,52 @@ AthletaNexusWeb/
   - `feed.html` + `feed-page.js` (criar post, listar feed, curtir, carregar mais)
   - links de navegação para o Feed (home/perfil/busca/oportunidades)
 
+## Requisitos implementados na Etapa 11 (Chat básico — MVP)
+- Migration `011_chat_mensagens.sql` (`conversas` + `mensagens`)
+- API autenticada de chat:
+  - `GET /api/chat/conversations` (lista conversas do usuário)
+  - `POST /api/chat/conversations/open` (abre/cria conversa por `otherUserId` ou por `matchId`)
+  - `GET /api/chat/conversations/:id/messages` (lista mensagens da conversa)
+  - `POST /api/chat/conversations/:id/messages` (envia mensagem)
+- Regras aplicadas:
+  - chat liberado para **todos os usuários autenticados** (mesmo sem match)
+  - apenas participantes da conversa podem ler/enviar
+  - bloqueio em qualquer direção impede abertura/leitura/envio
+  - mensagens marcadas como lidas ao abrir conversa
+- Frontend:
+  - `mensagens.html` + `mensagens-page.js` (lista de conversas + chat simples com atualização/polling)
+  - botão **Enviar mensagem** no perfil público do atleta
+  - botão **Abrir chat** nos matches (`matches.html`) e atalho por match mantido
+
+## Requisitos implementados na Etapa 12 (Comentários no feed — MVP)
+- Migration `012_post_comentarios.sql` (`post_comentarios`)
+- API de comentários:
+  - `GET /api/posts/:id/comments` (lista comentários; auth opcional)
+  - `POST /api/posts/:id/comments` (cria comentário; auth)
+- Regras aplicadas:
+  - bloqueio em qualquer direção impede interação/comentário e oculta comentários de usuários bloqueados (quando autenticado)
+  - validação de comentário (1 a 500 caracteres)
+  - contador de comentários no feed (`comentariosCount`)
+- Frontend:
+  - feed com expandir/recolher comentários por post
+  - criação de comentário no feed
+  - botão de mensagem no feed para abrir chat com o autor do post (chat liberado para todos, respeitando bloqueio)
+
+## Requisitos implementados na Etapa 13 (Notificações básicas — MVP)
+- Migration `013_notificacoes.sql` (`notificacoes`)
+- API autenticada de notificações:
+  - `GET /api/notifications` (lista notificações + contagem de não lidas)
+  - `GET /api/notifications/unread-count` (contador para badge)
+  - `POST /api/notifications/:id/read` (marca uma como lida)
+  - `POST /api/notifications/read-all` (marca todas como lidas)
+- Gatilhos implementados (MVP):
+  - nova mensagem no chat -> notificação para o destinatário
+  - novo comentário em post -> notificação para o autor do post
+- Frontend:
+  - página `notificacoes.html` (listar, abrir, marcar como lida / marcar todas)
+  - badge de não lidas no menu (polling periódico)
+  - ao abrir mensagens da conversa, notificações de mensagem daquela conversa são marcadas como lidas (best effort)
+
 ## Como rodar localmente
 
 ### 1) Pré-requisitos
@@ -183,6 +229,9 @@ mysql -u root -p < database/migrations/007_matches_interesses.sql
 mysql -u root -p < database/migrations/008_usuario_verificacoes.sql
 mysql -u root -p < database/migrations/009_oportunidades_rf3_ajustes.sql
 mysql -u root -p < database/migrations/010_feed_posts.sql
+mysql -u root -p < database/migrations/011_chat_mensagens.sql
+mysql -u root -p < database/migrations/012_post_comentarios.sql
+mysql -u root -p < database/migrations/013_notificacoes.sql
 ```
 
 Mais detalhes em `database/README.md`.
@@ -195,6 +244,7 @@ Mais detalhes em `database/README.md`.
 ## Observações importantes
 - Não há segredos hardcoded; use `.env` (baseado em `.env.example`).
 - O health check da API não depende do banco para facilitar o setup inicial.
-- Para cadastro/login funcionar, o MySQL deve estar rodando e as migrations aplicadas (mínimo `001` a `010` para recursos atuais).
+- Para cadastro/login funcionar, o MySQL deve estar rodando e as migrations aplicadas (mínimo `001` a `013` para recursos atuais).
 - A verificação (CPF/CNPJ) é uma camada anti-golpe do MVP (validação de formato + status pendente). A confirmação oficial do documento pode ser evoluída em etapa futura.
-- Próximas etapas (mediante aprovação): chat (mensagens/matches) e evolução das recomendações/feed (ranking mais avançado, comentários, notificações).
+- As notificações atuais são básicas (polling/atualização em tela), sem WebSocket/push em tempo real.
+- Próximas etapas (mediante aprovação): tempo real no chat/notificações (WebSocket), recomendações mais avançadas e moderação/report.

@@ -24,7 +24,9 @@ export default defineConfig({
         matches: resolve(__dirname, 'matches.html'),
         verificacao: resolve(__dirname, 'verificacao.html'),
         oportunidades: resolve(__dirname, 'oportunidades.html'),
-        feed: resolve(__dirname, 'feed.html')
+        feed: resolve(__dirname, 'feed.html'),
+        mensagens: resolve(__dirname, 'mensagens.html'),
+        notificacoes: resolve(__dirname, 'notificacoes.html')
       }
     }
   }

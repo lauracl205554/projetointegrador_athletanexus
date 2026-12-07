@@ -32,6 +32,7 @@ function normalizePostRow(row) {
     conteudo: row.conteudo,
     visibilidade: row.visibilidade,
     curtidasCount: Number(row.curtidas_count || 0),
+    comentariosCount: Number(row.comentarios_count || 0),
     curtidoPorMim: Boolean(Number(row.curtido_por_mim || 0)),
     criadoEm: row.criado_em,
     atualizadoEm: row.atualizado_em,

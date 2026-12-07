@@ -1,26 +1,28 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Perfil público de atleta no AthletaNexus." />
+    <meta name="description" content="Perfil pÃºblico de atleta no AthletaNexus." />
     <title>Perfil do atleta | AthletaNexus</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
     <header class="site-header">
       <div class="container header__inner">
-        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+        <a class="brand" href="/" aria-label="PÃ¡gina inicial AthletaNexus">
           <span class="brand__mark" aria-hidden="true">AN</span>
           <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
         </a>
-        <nav class="nav nav--simple" aria-label="Navegação secundária">
+        <nav class="nav nav--simple" aria-label="NavegaÃ§Ã£o secundÃ¡ria">
           <div class="nav__actions">
             <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
             <a class="btn btn--ghost" href="/matches.html" id="nav-matches-link" hidden>Matches</a>
+            <a class="btn btn--ghost" href="/mensagens.html" id="nav-messages-link" hidden>Mensagens <span id="nav-unread-badge" class="nav-badge" hidden></span></a>
+            <a class="btn btn--ghost" href="/notificacoes.html" id="nav-notifications-link" hidden>Notificações</a>
             <a class="btn btn--ghost" href="/bloqueios.html" id="nav-blocks-link" hidden>Bloqueios</a>
             <a class="btn btn--primary" href="/cadastro.html" id="nav-cta">Criar conta</a>
           </div>
@@ -37,14 +39,15 @@
           <div class="public-profile__top profile-public__header">
             <div class="avatar avatar--lg" id="profile-avatar" aria-hidden="true">A</div>
             <div style="flex:1;">
-              <p class="eyebrow">Perfil público</p>
+              <p class="eyebrow">Perfil pÃºblico</p>
               <h1 class="section__title profile-public__name" id="profile-name">Carregando...</h1>
               <p class="public-profile__meta profile-public__meta" id="profile-meta"></p>
               <div class="public-profile__badges" id="profile-badges"></div>
             </div>
             <div class="public-profile__actions" id="profile-actions">
               <button type="button" class="btn btn--primary btn--small" id="btn-interest" hidden>Demonstrar interesse</button>
-              <button type="button" class="btn btn--secondary btn--small" id="btn-block-user" hidden>Bloquear usuário</button>
+              <button type="button" class="btn btn--secondary btn--small" id="btn-message-user" hidden>Enviar mensagem</button>
+              <button type="button" class="btn btn--secondary btn--small" id="btn-block-user" hidden>Bloquear usuÃ¡rio</button>
             </div>
           </div>
           <p id="block-feedback" class="form__feedback" role="status" aria-live="polite"></p>
@@ -61,42 +64,42 @@
           </div>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Informações esportivas</h2>
+            <h2 class="profile-block__title">InformaÃ§Ãµes esportivas</h2>
             <dl class="data-list">
               <div><dt>Modalidade</dt><dd id="p-modalidade">-</dd></div>
-              <div><dt>Posição</dt><dd id="p-posicao">-</dd></div>
+              <div><dt>PosiÃ§Ã£o</dt><dd id="p-posicao">-</dd></div>
               <div><dt>Local</dt><dd id="p-local">-</dd></div>
               <div><dt>Idade</dt><dd id="p-idade">-</dd></div>
               <div><dt>Altura</dt><dd id="p-altura">-</dd></div>
               <div><dt>Peso</dt><dd id="p-peso">-</dd></div>
-              <div><dt>Experiência</dt><dd id="p-experiencia">-</dd></div>
-              <div><dt>Situação</dt><dd id="p-situacao">-</dd></div>
-              <div><dt>Pé dominante</dt><dd id="p-pe">-</dd></div>
+              <div><dt>ExperiÃªncia</dt><dd id="p-experiencia">-</dd></div>
+              <div><dt>SituaÃ§Ã£o</dt><dd id="p-situacao">-</dd></div>
+              <div><dt>PÃ© dominante</dt><dd id="p-pe">-</dd></div>
             </dl>
           </section>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Valências</h2>
+            <h2 class="profile-block__title">ValÃªncias</h2>
             <div id="profile-valencias" class="tags-wrap"></div>
           </section>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Métricas</h2>
+            <h2 class="profile-block__title">MÃ©tricas</h2>
             <div id="profile-metricas" class="metrics-grid"></div>
           </section>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Vídeos de destaque</h2>
+            <h2 class="profile-block__title">VÃ­deos de destaque</h2>
             <ul id="profile-videos" class="simple-list"></ul>
           </section>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Histórico esportivo</h2>
+            <h2 class="profile-block__title">HistÃ³rico esportivo</h2>
             <ul id="profile-historico" class="simple-list"></ul>
           </section>
 
           <section class="profile-block">
-            <h2 class="profile-block__title">Qualificações</h2>
+            <h2 class="profile-block__title">QualificaÃ§Ãµes</h2>
             <p id="profile-qualificacoes" class="profile-block__text text-muted">-</p>
           </section>
         </article>
@@ -113,3 +116,4 @@
     <script type="module" src="/src/js/atleta-page.js"></script>
   </body>
 </html>
+

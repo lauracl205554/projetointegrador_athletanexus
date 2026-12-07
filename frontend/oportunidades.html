@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -10,19 +10,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
     <header class="site-header">
       <div class="container header__inner">
-        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+        <a class="brand" href="/" aria-label="PÃ¡gina inicial AthletaNexus">
           <span class="brand__mark" aria-hidden="true">AN</span>
           <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
         </a>
-        <nav class="nav nav--simple" aria-label="Navegação secundária">
+        <nav class="nav nav--simple" aria-label="NavegaÃ§Ã£o secundÃ¡ria">
           <div class="nav__actions">
             <a class="btn btn--ghost" href="/feed.html">Feed</a>
             <a class="btn btn--ghost" href="/buscar-atletas.html">Buscar atletas</a>
             <a class="btn btn--ghost" href="/matches.html" id="nav-matches-link">Matches</a>
-            <a class="btn btn--ghost" href="/verificacao.html" id="nav-verif-link">Verificação</a>
+            <a class="btn btn--ghost" href="/mensagens.html">Mensagens <span id="nav-unread-badge" class="nav-badge" hidden></span></a>
+            <a class="btn btn--ghost" href="/notificacoes.html">Notificações</a>
+            <a class="btn btn--ghost" href="/verificacao.html" id="nav-verif-link">VerificaÃ§Ã£o</a>
             <a class="btn btn--primary" href="/perfil.html" id="nav-profile-link">Meu perfil</a>
           </div>
         </nav>
@@ -32,7 +34,7 @@
     <main id="conteudo" class="search-page">
       <div class="container">
         <div class="page-head">
-          <p class="eyebrow">RF3 • Oportunidades</p>
+          <p class="eyebrow">RF3 â€¢ Oportunidades</p>
           <h1 class="section__title">Seletivas e oportunidades esportivas</h1>
           <p class="section__subtitle">Encontre peneiras, seletivas e vagas. Clubes, treinadores e olheiros verificados podem publicar.</p>
         </div>
@@ -43,7 +45,7 @@
             <div class="filters-grid">
               <label class="field">
                 <span class="field__label">Busca</span>
-                <input class="field__input" id="q" name="q" type="search" placeholder="Título, descrição, público-alvo..." />
+                <input class="field__input" id="q" name="q" type="search" placeholder="TÃ­tulo, descriÃ§Ã£o, pÃºblico-alvo..." />
               </label>
               <label class="field">
                 <span class="field__label">Modalidade</span>
@@ -66,7 +68,7 @@
                   <option value="seletiva">Seletiva</option>
                   <option value="peneira">Peneira</option>
                   <option value="vaga">Vaga</option>
-                  <option value="competicao">Competição</option>
+                  <option value="competicao">CompetiÃ§Ã£o</option>
                   <option value="outro">Outro</option>
                 </select>
               </label>
@@ -98,22 +100,22 @@
           <aside class="card" style="padding:1rem; position:sticky; top:1rem;" aria-labelledby="publicar-titulo">
             <p class="eyebrow">Publicar</p>
             <h2 id="publicar-titulo" style="font-size:1.1rem; margin-bottom:.25rem;">Nova oportunidade</h2>
-            <p class="text-muted" style="margin-bottom:1rem; font-size:.92rem;" id="publish-hint">Para publicar, entre como clube, treinador ou olheiro e envie a verificação.</p>
+            <p class="text-muted" style="margin-bottom:1rem; font-size:.92rem;" id="publish-hint">Para publicar, entre como clube, treinador ou olheiro e envie a verificaÃ§Ã£o.</p>
 
             <form id="publish-form" class="form" novalidate>
               <div class="field">
-                <label class="field__label" for="titulo">Título *</label>
+                <label class="field__label" for="titulo">TÃ­tulo *</label>
                 <input class="field__input" id="titulo" name="titulo" type="text" maxlength="160" placeholder="Ex.: Peneira Sub-17 Futebol" />
                 <p class="field__error" id="erro-titulo"></p>
               </div>
               <div class="field">
-                <label class="field__label" for="descricao">Descrição *</label>
+                <label class="field__label" for="descricao">DescriÃ§Ã£o *</label>
                 <textarea class="field__input field__input--textarea" id="descricao" name="descricao" rows="4" placeholder="Descreva a oportunidade, requisitos e como participar."></textarea>
                 <p class="field__error" id="erro-descricao"></p>
               </div>
               <div class="field">
                 <label class="field__label" for="requisitos">Requisitos (opcional)</label>
-                <textarea class="field__input field__input--textarea" id="requisitos" name="requisitos" rows="2" placeholder="Idade, posição, documentos etc."></textarea>
+                <textarea class="field__input field__input--textarea" id="requisitos" name="requisitos" rows="2" placeholder="Idade, posiÃ§Ã£o, documentos etc."></textarea>
               </div>
               <div class="field">
                 <label class="field__label" for="tipoPub">Tipo</label>
@@ -121,7 +123,7 @@
                   <option value="seletiva">Seletiva</option>
                   <option value="peneira">Peneira</option>
                   <option value="vaga">Vaga</option>
-                  <option value="competicao">Competição</option>
+                  <option value="competicao">CompetiÃ§Ã£o</option>
                   <option value="outro">Outro</option>
                 </select>
               </div>
@@ -132,7 +134,7 @@
                 </select>
               </div>
               <div class="field">
-                <label class="field__label" for="publicoAlvo">Público-alvo</label>
+                <label class="field__label" for="publicoAlvo">PÃºblico-alvo</label>
                 <input class="field__input" id="publicoAlvo" name="publicoAlvo" type="text" placeholder="Ex.: Atletas sub-17, goleiras..." />
               </div>
               <div class="field">
@@ -144,7 +146,7 @@
                 <input class="field__input" id="estadoPub" name="estado" type="text" maxlength="2" placeholder="SP" />
               </div>
               <div class="field">
-                <label class="field__label" for="dataInicio">Data início</label>
+                <label class="field__label" for="dataInicio">Data inÃ­cio</label>
                 <input class="field__input" id="dataInicio" name="dataInicio" type="date" />
               </div>
               <div class="field">
@@ -152,7 +154,7 @@
                 <input class="field__input" id="dataFim" name="dataFim" type="date" />
               </div>
               <div class="field">
-                <label class="field__label" for="linkContato">Link de contato/inscrição</label>
+                <label class="field__label" for="linkContato">Link de contato/inscriÃ§Ã£o</label>
                 <input class="field__input" id="linkContato" name="linkContato" type="url" placeholder="https://..." />
                 <p class="field__error" id="erro-linkContato"></p>
               </div>
@@ -162,10 +164,10 @@
           </aside>
         </div>
 
-        <nav class="pagination" aria-label="Paginação">
+        <nav class="pagination" aria-label="PaginaÃ§Ã£o">
           <button type="button" class="btn btn--secondary btn--small" id="prev-page">Anterior</button>
-          <span id="page-info" class="pagination__info">Página 1</span>
-          <button type="button" class="btn btn--secondary btn--small" id="next-page">Próxima</button>
+          <span id="page-info" class="pagination__info">PÃ¡gina 1</span>
+          <button type="button" class="btn btn--secondary btn--small" id="next-page">PrÃ³xima</button>
         </nav>
       </div>
     </main>
@@ -180,3 +182,4 @@
     <script type="module" src="/src/js/oportunidades-page.js"></script>
   </body>
 </html>
+

@@ -1,11 +1,12 @@
 import '../styles/main.css';
 import { apiRequest } from './api.js';
 import { clearAuthSession, getStoredUser, getToken } from './auth-storage.js';
+import { startUnreadBadgePolling, refreshUnreadBadge } from './notifications-ui.js';
 
 function byId(id) { return document.getElementById(id); }
 function setYear() { const el = byId('ano-atual'); if (el) el.textContent = String(new Date().getFullYear()); }
 function escapeHtml(str) {
-  return String(str ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+  return String(str ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
 function setFeedback(message, type = 'info') {
@@ -25,6 +26,24 @@ function formatDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleString('pt-BR');
+}
+
+async function openChatFromMatch(matchId, btn) {
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Abrindo...';
+  try {
+    const result = await apiRequest('/chat/conversations/open', {
+      method: 'POST',
+      auth: true,
+      body: JSON.stringify({ matchId }),
+    });
+    window.location.href = `/mensagens.html?conversationId=${encodeURIComponent(result.conversationId)}`;
+  } catch (error) {
+    btn.disabled = false;
+    btn.textContent = original;
+    setFeedback(error.message || 'Não foi possível abrir o chat.', 'error');
+  }
 }
 
 function renderAthleteView(data) {
@@ -50,7 +69,10 @@ function renderAthleteView(data) {
            <button class="btn btn--primary btn--small" data-accept-id="${item.id}">Aceitar match</button>
            <button class="btn btn--secondary btn--small" data-reject-id="${item.id}">Recusar</button>
          </div>`
-      : `<span class="text-muted">${item.status === 'aceito' ? 'Conexão confirmada.' : 'Interesse recusado.'}</span>`;
+      : `<div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
+           ${item.status === 'aceito' ? `<button class="btn btn--primary btn--small" data-chat-match-id="${item.id}">Abrir chat</button>` : ''}
+           <span class="text-muted">${item.status === 'aceito' ? 'Conexão confirmada.' : 'Interesse recusado.'}</span>
+         </div>`;
 
     return `
       <div class="simple-list__item simple-list__item--stack" style="align-items:stretch;">
@@ -72,6 +94,9 @@ function renderAthleteView(data) {
   });
   container.querySelectorAll('[data-reject-id]').forEach((btn) => {
     btn.addEventListener('click', async () => handleRespond(btn, 'reject', 'Interesse recusado.'));
+  });
+  container.querySelectorAll('[data-chat-match-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openChatFromMatch(btn.getAttribute('data-chat-match-id'), btn));
   });
 }
 
@@ -110,6 +135,7 @@ function renderRecruiterView(data) {
     const meta = [a.modalidade, a.posicaoPrincipal, a.local].filter(Boolean).join(' • ');
     const profileLink = a.perfilId ? `<a class="btn btn--secondary btn--small" href="/atleta.html?id=${encodeURIComponent(a.perfilId)}">Ver perfil</a>` : '';
     const message = item.mensagem ? `<p class="text-muted" style="margin-top:.35rem;">Sua mensagem: "${escapeHtml(item.mensagem)}"</p>` : '';
+    const chatBtn = item.status === 'aceito' ? `<button class="btn btn--primary btn--small" data-chat-match-id="${item.id}">Abrir chat</button>` : '';
 
     return `
       <div class="simple-list__item simple-list__item--stack" style="align-items:stretch;">
@@ -122,14 +148,19 @@ function renderRecruiterView(data) {
           <div>${statusBadge(item.status)}</div>
         </div>
         ${message}
-        <div style="margin-top:.5rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+        <div style="margin-top:.5rem; display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
           ${profileLink}
+          ${chatBtn}
           ${item.status === 'aceito' ? '<span class="text-muted">O atleta aceitou seu interesse. Match confirmado!</span>' : ''}
           ${item.status === 'pendente' ? '<span class="text-muted">Aguardando resposta do atleta.</span>' : ''}
           ${item.status === 'recusado' ? '<span class="text-muted">O atleta recusou este interesse.</span>' : ''}
         </div>
       </div>`;
   }).join('');
+
+  container.querySelectorAll('[data-chat-match-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openChatFromMatch(btn.getAttribute('data-chat-match-id'), btn));
+  });
 }
 
 function renderOtherView(data) {
@@ -164,6 +195,7 @@ async function init() {
     window.location.href = '/login.html';
     return;
   }
+  startUnreadBadgePolling();
   const user = getStoredUser();
   if (user?.tipoPerfil === 'atleta') {
     byId('matches-summary').textContent = 'Carregando interesses recebidos...';

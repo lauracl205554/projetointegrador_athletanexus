@@ -21,6 +21,9 @@ mysql -u root -p < database/migrations/007_matches_interesses.sql
 mysql -u root -p < database/migrations/008_usuario_verificacoes.sql
 mysql -u root -p < database/migrations/009_oportunidades_rf3_ajustes.sql
 mysql -u root -p < database/migrations/010_feed_posts.sql
+mysql -u root -p < database/migrations/011_chat_mensagens.sql
+mysql -u root -p < database/migrations/012_post_comentarios.sql
+mysql -u root -p < database/migrations/013_notificacoes.sql
 ```
 
 No Windows (PowerShell), se o comando `mysql` não estiver no PATH, use o caminho completo da instalação do MySQL.
@@ -70,6 +73,16 @@ No Windows (PowerShell), se o comando `mysql` não estiver no PATH, use o caminh
 ## O que a migration 010 cria
 - `posts` (feed social): autor, conteúdo, tópico, modalidade, timestamps
 - `post_curtidas` (curtidas): relação usuário-post com unicidade por par
+
+## O que a migration 011 cria
+- `conversas` (chat 1:1 entre dois usuários, com vínculo opcional ao match)
+- `mensagens` (mensagens da conversa, com remetente e timestamp)
+
+## O que a migration 012 cria
+- `post_comentarios` (comentários de publicações do feed, com autor e timestamp)
+
+## O que a migration 013 cria
+- `notificacoes` (notificações básicas por usuário para eventos como novas mensagens e comentários)
 
 ## Convenções
 - Nomes em `snake_case`

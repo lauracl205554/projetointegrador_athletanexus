@@ -72,3 +72,27 @@
 - **Status:** Implementada (base MVP)
 - **Decisão:** adicionar verificação de identidade/organização (CPF/CNPJ) com status (`pendente/verificado/rejeitado`) e aplicar como **obrigatória para ações de recrutamento/publicação**, mantendo **opcional no perfil** para atletas/olheiros/treinadores. Clubes formais publicam com CNPJ; times amadores com CPF.
 - **Consequências:** reduz risco de golpes e aumenta confiança; no MVP a validação é de formato/consistência + fluxo de submissão (sem integração governamental). RF3 (oportunidades) passa a ter publicação/listagem com autor e filtros. Requer migrations 008 e 009.
+
+## ADR-012 - Feed basico com personalizacao inicial (Etapa 10)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base MVP)
+- **Decisao:** criar feed de posts (`posts`/`post_curtidas`) com API autenticada para publicar/curtir e listagem com auth opcional. A personalizacao inicial usa preferencias do cadastro (topicos, modalidades e palavras de interesse) e respeita bloqueios e palavras ocultas.
+- **Consequencias:** entrega valor social inicial sem complexidade de recomendacao avancada; base pronta para comentarios, ranking mais sofisticado e notificacoes. Requer migration 010.
+
+## ADR-013 - Chat basico (Etapa 11, ajustado)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base MVP) e ajustada
+- **Decisao:** implementar chat 1:1 (`conversas`/`mensagens`) com APIs autenticadas e UI simples de mensagens (polling). Inicialmente pensado como pos-match, mas ajustado por solicitacao do usuario para ficar liberado a todos os usuarios autenticados (mesmo sem match), mantendo bloqueio e controle de participante.
+- **Consequencias:** amplia comunicacao na plataforma sem depender de match; bloqueio continua sendo barreira de seguranca. Proximo passo: tempo real (WebSocket), notificacoes e anexos. Requer migration 011.
+
+## ADR-014 - Comentarios no feed (Etapa 12)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base MVP)
+- **Decisao:** adicionar comentarios em posts (`post_comentarios`) com listagem/criacao via API e UI no feed (expandir/comentar), respeitando bloqueios e exibindo contador de comentarios.
+- **Consequencias:** aumenta interacao social no MVP. Proximos passos: notificacoes, moderacao/report e respostas encadeadas. Requer migration 012.
+
+## ADR-015 - Notificacoes basicas (Etapa 13)
+- **Data:** 2026-12-05
+- **Status:** Implementada (base MVP)
+- **Decisao:** criar tabela `notificacoes` e APIs autenticadas para listar/contar/marcar como lidas; gerar notificacoes em eventos de nova mensagem no chat e novo comentario em post (best effort para nao quebrar o fluxo principal). No frontend, adicionar pagina de notificacoes e badge de nao lidas com polling.
+- **Consequencias:** melhora feedback de atividade sem exigir tempo real. Proximos passos: WebSocket/push, notificacoes para matches/oportunidades e preferencias de notificacao. Requer migration 013.

@@ -2,6 +2,7 @@ import '../styles/main.css';
 import { apiRequest } from './api.js';
 import { clearAuthSession, getStoredUser, getToken } from './auth-storage.js';
 import { applyApiFieldErrors, clearFormErrors, showFormFeedback } from './form-utils.js';
+import { startUnreadBadgePolling } from './notifications-ui.js';
 
 function byId(id) { return document.getElementById(id); }
 function setYear() { const el = byId('ano-atual'); if (el) el.textContent = String(new Date().getFullYear()); }
@@ -295,6 +296,7 @@ async function init() {
   fillUserHeader(session.user);
   bindAddButtons();
   bindLogout();
+  startUnreadBadgePolling();
   byId('perfil-form').addEventListener('submit', handleSubmit);
 
   if (session.user.tipoPerfil !== 'atleta') {

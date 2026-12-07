@@ -1,6 +1,7 @@
 import '../styles/main.css';
 import { apiRequest } from './api.js';
 import { getStoredUser, getToken } from './auth-storage.js';
+import { startUnreadBadgePolling } from './notifications-ui.js';
 import { applyApiFieldErrors, clearFormErrors, showFormFeedback } from './form-utils.js';
 
 function byId(id) { return document.getElementById(id); }
@@ -236,6 +237,7 @@ function bindEvents() {
 
 async function init() {
   setYear();
+  if (getToken()) startUnreadBadgePolling();
   setPublishAvailability();
   bindEvents();
   await loadModalidades();

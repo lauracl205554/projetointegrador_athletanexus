@@ -2,11 +2,12 @@ import '../styles/main.css';
 import { apiRequest } from './api.js';
 import { getStoredUser, getToken } from './auth-storage.js';
 import { applyApiFieldErrors, clearFormErrors, showFormFeedback } from './form-utils.js';
+import { startUnreadBadgePolling, refreshUnreadBadge } from './notifications-ui.js';
 
 function byId(id) { return document.getElementById(id); }
 function setYear() { const el = byId('ano-atual'); if (el) el.textContent = String(new Date().getFullYear()); }
 function escapeHtml(str) {
-  return String(str ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+  return String(str ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 function formatDate(value) {
   if (!value) return '';
@@ -15,7 +16,16 @@ function formatDate(value) {
   return d.toLocaleString('pt-BR');
 }
 
-const state = { page: 1, limit: 10, hasNext: false, items: [], loading: false };
+const state = {
+  page: 1,
+  limit: 10,
+  hasNext: false,
+  items: [],
+  loading: false,
+  openComments: new Set(),
+  commentsByPost: {},
+  commentsLoading: {},
+};
 
 function topicoLabel(value) {
   const map = {
@@ -35,6 +45,69 @@ function topicoLabel(value) {
   return map[value] || value;
 }
 
+function currentUser() {
+  return getStoredUser();
+}
+
+function canMessageAuthor(authorId) {
+  const token = getToken();
+  const user = currentUser();
+  if (!token || !user) return false;
+  return Number(user.id) !== Number(authorId);
+}
+
+function renderCommentItem(comment) {
+  const autor = comment.autor || {};
+  return `
+    <div class="simple-list__item simple-list__item--stack" style="padding:.65rem .75rem;">
+      <div style="display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap;">
+        <strong style="font-size:.92rem;">${escapeHtml(autor.nome || 'Usuário')} <span class="text-muted" style="font-weight:500;">@${escapeHtml(autor.username || '')}</span></strong>
+        <span class="text-muted" style="font-size:.78rem;">${escapeHtml(formatDate(comment.criadoEm))}</span>
+      </div>
+      <p style="white-space:pre-wrap; margin-top:.25rem; color:#2f3f37;">${escapeHtml(comment.conteudo || '')}</p>
+    </div>`;
+}
+
+function renderCommentsBlock(post) {
+  const postId = post.id;
+  const isOpen = state.openComments.has(postId);
+  if (!isOpen) return '';
+
+  const comments = state.commentsByPost[postId] || [];
+  const loading = state.commentsLoading[postId];
+  const token = getToken();
+  const listHtml = loading
+    ? '<p class="text-muted">Carregando comentários...</p>'
+    : (comments.length
+      ? comments.map(renderCommentItem).join('')
+      : '<p class="text-muted">Nenhum comentário ainda. Seja o primeiro a comentar.</p>');
+
+  const formHtml = token
+    ? `
+      <form class="form comment-form" data-comment-form="${postId}" style="margin-top:.75rem;">
+        <div class="field" style="margin-bottom:.5rem;">
+          <label class="field__label" for="comment-input-${postId}">Escreva um comentário</label>
+          <textarea class="field__input field__input--textarea" id="comment-input-${postId}" data-comment-input="${postId}" rows="2" maxlength="500" placeholder="Comente algo construtivo..."></textarea>
+          <p class="field__error" id="erro-comment-${postId}"></p>
+        </div>
+        <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
+          <button type="submit" class="btn btn--secondary btn--small">Comentar</button>
+          <span class="text-muted" style="font-size:.8rem;">Máx. 500 caracteres</span>
+        </div>
+      </form>`
+    : `<p class="text-muted" style="margin-top:.75rem;"><a class="link" href="/login.html">Entre</a> para comentar.</p>`;
+
+  return `
+    <div class="card" style="margin-top:.75rem; padding:.75rem; background:#fafcfb; border:1px solid #e6ece9;" data-comments-block="${postId}">
+      <div style="display:flex; justify-content:space-between; gap:.5rem; align-items:center; margin-bottom:.5rem; flex-wrap:wrap;">
+        <strong style="font-size:.95rem;">Comentários</strong>
+        <button type="button" class="btn btn--ghost btn--small" data-refresh-comments="${postId}">Atualizar</button>
+      </div>
+      <div class="simple-list" data-comments-list="${postId}">${listHtml}</div>
+      ${formHtml}
+    </div>`;
+}
+
 function renderPostCard(post) {
   const autor = post.autor || {};
   const when = formatDate(post.criadoEm);
@@ -42,6 +115,10 @@ function renderPostCard(post) {
   const tags = [];
   if (post.topico) tags.push(`<span class="tag">${escapeHtml(topicoLabel(post.topico))}</span>`);
   if (post.modalidade?.nome) tags.push(`<span class="tag">${escapeHtml(post.modalidade.nome)}</span>`);
+  const messageBtn = canMessageAuthor(autor.id)
+    ? `<button type="button" class="btn btn--ghost btn--small" data-message-user="${autor.id}">Mensagem</button>`
+    : '';
+  const commentsOpen = state.openComments.has(post.id);
 
   return `
     <article class="card athlete-card" data-post-id="${post.id}">
@@ -54,11 +131,16 @@ function renderPostCard(post) {
       </div>
       ${tags.length ? `<div class="athlete-card__tags" style="margin-top:.6rem;">${tags.join('')}</div>` : ''}
       <p style="white-space:pre-wrap; color:#2f3f37; margin-top:.5rem;">${escapeHtml(post.conteudo || '')}</p>
-      <div style="display:flex; gap:.75rem; align-items:center; margin-top:.75rem; flex-wrap:wrap;">
+      <div style="display:flex; gap:.5rem; align-items:center; margin-top:.75rem; flex-wrap:wrap;">
         <button type="button" class="btn ${post.curtidoPorMim ? 'btn--primary' : 'btn--secondary'} btn--small" data-like-btn="${post.id}" aria-pressed="${post.curtidoPorMim ? 'true' : 'false'}">
           ${post.curtidoPorMim ? 'Curtido' : 'Curtir'} (${Number(post.curtidasCount || 0)})
         </button>
+        <button type="button" class="btn btn--secondary btn--small" data-toggle-comments="${post.id}" aria-expanded="${commentsOpen ? 'true' : 'false'}">
+          Comentários (${Number(post.comentariosCount || 0)})
+        </button>
+        ${messageBtn}
       </div>
+      ${renderCommentsBlock(post)}
     </article>`;
 }
 
@@ -76,23 +158,43 @@ function renderFeed(reset = false) {
   }
 
   list.innerHTML = state.items.map(renderPostCard).join('');
-  bindLikeButtons();
+  bindPostActions();
 }
 
-function bindLikeButtons() {
+async function loadComments(postId, { force = false } = {}) {
+  if (!force && Array.isArray(state.commentsByPost[postId])) {
+    renderFeed(true);
+    return;
+  }
+  state.commentsLoading[postId] = true;
+  renderFeed(true);
+  try {
+    const data = await apiRequest(`/posts/${encodeURIComponent(postId)}/comments`, { auth: true });
+    state.commentsByPost[postId] = Array.isArray(data.items) ? data.items : [];
+  } catch (error) {
+    const fb = byId('feed-feedback');
+    fb.textContent = error.message || 'Não foi possível carregar comentários.';
+    fb.dataset.type = 'error';
+    state.commentsByPost[postId] = state.commentsByPost[postId] || [];
+  } finally {
+    state.commentsLoading[postId] = false;
+    renderFeed(true);
+  }
+}
+
+function bindPostActions() {
   const token = getToken();
-  byId('feed-list').querySelectorAll('[data-like-btn]').forEach((btn) => {
+  const list = byId('feed-list');
+
+  list.querySelectorAll('[data-like-btn]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      if (!token) {
-        window.location.href = '/login.html';
-        return;
-      }
+      if (!token) { window.location.href = '/login.html'; return; }
       const postId = Number(btn.getAttribute('data-like-btn'));
       btn.disabled = true;
       try {
         const result = await apiRequest(`/posts/${encodeURIComponent(postId)}/like`, { method: 'POST', auth: true });
         const updated = result.post;
-        state.items = state.items.map((p) => (p.id === updated.id ? updated : p));
+        state.items = state.items.map((p) => (p.id === updated.id ? { ...p, ...updated } : p));
         renderFeed(true);
       } catch (error) {
         const fb = byId('feed-feedback');
@@ -100,6 +202,89 @@ function bindLikeButtons() {
         fb.dataset.type = 'error';
       } finally {
         btn.disabled = false;
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-toggle-comments]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const postId = Number(btn.getAttribute('data-toggle-comments'));
+      if (state.openComments.has(postId)) {
+        state.openComments.delete(postId);
+        renderFeed(true);
+        return;
+      }
+      state.openComments.add(postId);
+      await loadComments(postId);
+    });
+  });
+
+  list.querySelectorAll('[data-refresh-comments]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const postId = Number(btn.getAttribute('data-refresh-comments'));
+      await loadComments(postId, { force: true });
+    });
+  });
+
+  list.querySelectorAll('[data-message-user]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!getToken()) { window.location.href = '/login.html'; return; }
+      const otherUserId = Number(btn.getAttribute('data-message-user'));
+      btn.disabled = true;
+      const original = btn.textContent;
+      btn.textContent = 'Abrindo...';
+      try {
+        const result = await apiRequest('/chat/conversations/open', {
+          method: 'POST',
+          auth: true,
+          body: JSON.stringify({ otherUserId }),
+        });
+        window.location.href = `/mensagens.html?conversationId=${encodeURIComponent(result.conversationId)}`;
+      } catch (error) {
+        btn.disabled = false;
+        btn.textContent = original;
+        const fb = byId('feed-feedback');
+        fb.textContent = error.message || 'Não foi possível abrir o chat.';
+        fb.dataset.type = 'error';
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-comment-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!getToken()) { window.location.href = '/login.html'; return; }
+      const postId = Number(form.getAttribute('data-comment-form'));
+      const input = form.querySelector(`[data-comment-input="${postId}"]`);
+      const errorEl = byId(`erro-comment-${postId}`);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const conteudo = String(input?.value || '').trim();
+
+      if (errorEl) errorEl.textContent = '';
+      if (!conteudo) {
+        if (errorEl) errorEl.textContent = 'Digite um comentário.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      try {
+        const result = await apiRequest(`/posts/${encodeURIComponent(postId)}/comments`, {
+          method: 'POST',
+          auth: true,
+          body: JSON.stringify({ conteudo }),
+        });
+        const comment = result.comment;
+        state.commentsByPost[postId] = [...(state.commentsByPost[postId] || []), comment];
+        state.items = state.items.map((p) => p.id === postId ? { ...p, comentariosCount: Number(p.comentariosCount || 0) + 1 } : p);
+        if (input) input.value = '';
+        renderFeed(true);
+      } catch (error) {
+        const msg = (Array.isArray(error.details?.details) && error.details.details[0]?.message) || error.message || 'Não foi possível comentar.';
+        if (errorEl) errorEl.textContent = msg;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Comentar';
       }
     });
   });
@@ -120,6 +305,7 @@ async function loadFeed({ reset = false } = {}) {
       state.page = 1;
       state.items = [];
       state.hasNext = false;
+      // mantém cache de comentários abertos
     }
     const data = await apiRequest(`/posts?page=${state.page}&limit=${state.limit}`, { auth: true });
     const newItems = Array.isArray(data.items) ? data.items : [];
@@ -229,6 +415,7 @@ async function init() {
   setupAuthUI();
   bindForm();
   bindLoadMore();
+  if (getToken()) startUnreadBadgePolling();
   await loadModalidades();
   await loadFeed({ reset: true });
 }

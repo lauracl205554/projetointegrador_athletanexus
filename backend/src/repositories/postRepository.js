@@ -16,6 +16,7 @@ function buildBaseSelectColumns(viewerId) {
       p.criado_em,
       p.atualizado_em,
       (SELECT COUNT(*) FROM post_curtidas pc WHERE pc.post_id = p.id) AS curtidas_count,
+      (SELECT COUNT(*) FROM post_comentarios pcmt WHERE pcmt.post_id = p.id) AS comentarios_count,
       ${viewerId ? `EXISTS(SELECT 1 FROM post_curtidas pc2 WHERE pc2.post_id = p.id AND pc2.usuario_id = ?) AS curtido_por_mim` : '0 AS curtido_por_mim'}
   `;
 }

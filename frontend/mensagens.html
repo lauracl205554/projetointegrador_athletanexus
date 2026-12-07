@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mensagens e conversas no AthletaNexus." />
+    <title>Mensagens | AthletaNexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="/" aria-label="Página inicial AthletaNexus">
+          <span class="brand__mark" aria-hidden="true">AN</span>
+          <span class="brand__name">Athleta<span class="brand__accent">Nexus</span></span>
+        </a>
+        <nav class="nav nav--simple" aria-label="Navegação secundária">
+          <div class="nav__actions">
+            <a class="btn btn--ghost" href="/feed.html">Feed</a>
+            <a class="btn btn--ghost" href="/matches.html">Matches</a>
+            <a class="btn btn--ghost" href="/mensagens.html">Mensagens <span id="nav-unread-badge" class="nav-badge" hidden></span></a>
+            <a class="btn btn--ghost" href="/notificacoes.html">Notificações</a>
+            <a class="btn btn--ghost" href="/perfil.html">Meu perfil</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="search-page">
+      <div class="container">
+        <div class="page-head">
+          <p class="eyebrow">Chat</p>
+          <h1 class="section__title">Mensagens</h1>
+          <p class="section__subtitle">Converse com outros usuários da plataforma. O chat é liberado para todos (respeitando bloqueios).</p>
+        </div>
+
+        <div id="chat-feedback" class="form__feedback" role="status" aria-live="polite"></div>
+
+        <div style="display:grid; grid-template-columns: 320px 1fr; gap:1rem; align-items:start;" class="chat-layout">
+          <section class="card" style="padding:1rem;" aria-labelledby="conversas-titulo">
+            <div style="display:flex; justify-content:space-between; gap:.5rem; align-items:center; margin-bottom:.75rem;">
+              <h2 id="conversas-titulo" style="font-size:1rem; margin:0;">Conversas</h2>
+              <button type="button" class="btn btn--secondary btn--small" id="btn-refresh-conversations">Atualizar</button>
+            </div>
+            <div id="conversations-list" class="simple-list" aria-label="Lista de conversas">
+              <p class="text-muted">Carregando conversas...</p>
+            </div>
+          </section>
+
+          <section class="card" style="padding:1rem; min-height:420px;" aria-labelledby="chat-titulo">
+            <div style="display:flex; justify-content:space-between; gap:.75rem; align-items:flex-start; margin-bottom:.75rem; flex-wrap:wrap;">
+              <div>
+                <p class="eyebrow" style="margin-bottom:.25rem;">Conversa</p>
+                <h2 id="chat-titulo" style="font-size:1.1rem; margin:0;">Selecione uma conversa</h2>
+                <p id="chat-subtitle" class="text-muted" style="margin-top:.2rem;">Suas mensagens aparecerão aqui.</p>
+              </div>
+              <button type="button" class="btn btn--secondary btn--small" id="btn-refresh-messages">Atualizar mensagens</button>
+            </div>
+
+            <div id="messages-list" style="display:flex; flex-direction:column; gap:.6rem; min-height:260px; max-height:420px; overflow:auto; padding:.25rem; border:1px solid var(--color-border, #dfe7e2); border-radius:12px; background:#fbfcfb;">
+              <p class="text-muted">Nenhuma conversa selecionada.</p>
+            </div>
+
+            <form id="message-form" class="form" style="margin-top:1rem;" novalidate>
+              <div class="field" style="margin-bottom:.5rem;">
+                <label class="field__label" for="mensagem">Mensagem</label>
+                <textarea class="field__input field__input--textarea" id="mensagem" name="mensagem" rows="3" maxlength="2000" placeholder="Escreva uma mensagem..." disabled></textarea>
+                <p class="field__error" id="erro-mensagem"></p>
+              </div>
+              <div style="display:flex; gap:.5rem; justify-content:flex-end;">
+                <button type="submit" class="btn btn--primary" id="btn-send" disabled>Enviar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__inner">
+        <p class="footer__brand">AthletaNexus</p>
+        <p class="footer__text">&copy; <span id="ano-atual"></span> AthletaNexus.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/mensagens-page.js"></script>
+  </body>
+</html>

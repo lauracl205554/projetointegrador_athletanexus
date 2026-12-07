@@ -1,6 +1,7 @@
 import '../styles/main.css';
 import { apiRequest } from './api.js';
 import { getStoredUser, getToken } from './auth-storage.js';
+import { startUnreadBadgePolling } from './notifications-ui.js';
 
 function byId(id) { return document.getElementById(id); }
 function setYear() { const el = byId('ano-atual'); if (el) el.textContent = String(new Date().getFullYear()); }
@@ -141,12 +142,17 @@ function setupAuthNav() {
   const currentUser = getStoredUser();
   const navBlocks = byId('nav-blocks-link');
   const navMatches = byId('nav-matches-link');
+  const navMessages = byId('nav-messages-link');
+  const navNotifications = byId('nav-notifications-link');
   const navCta = byId('nav-cta');
 
   if (token && currentUser) {
     if (navBlocks) navBlocks.hidden = false;
     if (navMatches) navMatches.hidden = false;
+    if (navMessages) navMessages.hidden = false;
+    if (navNotifications) navNotifications.hidden = false;
     if (navCta) { navCta.textContent = 'Meu perfil'; navCta.href = '/perfil.html'; }
+    startUnreadBadgePolling();
   }
 }
 
@@ -172,10 +178,12 @@ async function loadBlockStatus(targetUserId) {
       button.dataset.blocked = status.blockedByMe ? '1' : '0';
       button.className = status.blockedByMe ? 'btn btn--primary btn--small' : 'btn btn--secondary btn--small';
     }
-    // Se houver bloqueio em qualquer direção, não oferece ação de interesse.
+    // Se houver bloqueio em qualquer direção, não oferece ação de interesse/mensagem.
     if (status.blockedByMe || status.blockedMe) {
       const interestBtn = byId('btn-interest');
       if (interestBtn) interestBtn.hidden = true;
+      const msgBtn = byId('btn-message-user');
+      if (msgBtn) msgBtn.hidden = true;
     }
     return { ...status, canBlock: true };
   } catch {
@@ -213,6 +221,8 @@ function bindBlockAction(targetUserId) {
         setBlockFeedback('Usuário bloqueado. O perfil ficará indisponível para ambos enquanto o bloqueio existir.', 'success');
         const interestBtn = byId('btn-interest');
         if (interestBtn) interestBtn.hidden = true;
+        const msgBtn = byId('btn-message-user');
+        if (msgBtn) msgBtn.hidden = true;
         setBlockedProfileState('Você bloqueou este usuário. Desbloqueie para voltar a visualizar o perfil.');
       }
     } catch (error) {
@@ -320,6 +330,42 @@ function bindInterestAction(targetUserId) {
   });
 }
 
+function setupMessageButton(targetUserId, blockStatus) {
+  const btn = byId('btn-message-user');
+  if (!btn) return;
+  const token = getToken();
+  const currentUser = getStoredUser();
+  if (!token || !currentUser) { btn.hidden = true; return; }
+  if (Number(currentUser.id) === Number(targetUserId)) { btn.hidden = true; return; }
+  if (blockStatus?.blockedByMe || blockStatus?.blockedMe) { btn.hidden = true; return; }
+  btn.hidden = false;
+}
+
+function bindMessageAction(targetUserId) {
+  const btn = byId('btn-message-user');
+  if (!btn || btn.dataset.bound === '1') return;
+  btn.dataset.bound = '1';
+
+  btn.addEventListener('click', async () => {
+    if (!getToken()) { window.location.href = '/login.html'; return; }
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Abrindo...';
+    try {
+      const result = await apiRequest('/chat/conversations/open', {
+        method: 'POST',
+        auth: true,
+        body: JSON.stringify({ otherUserId: Number(targetUserId) }),
+      });
+      window.location.href = `/mensagens.html?conversationId=${encodeURIComponent(result.conversationId)}`;
+    } catch (error) {
+      btn.disabled = false;
+      btn.textContent = original;
+      setBlockFeedback(error.message || 'Não foi possível abrir o chat.', 'error');
+    }
+  });
+}
+
 async function init() {
   setYear();
   setupAuthNav();
@@ -339,6 +385,8 @@ async function init() {
     if (targetUserId) {
       const blockStatus = await loadBlockStatus(targetUserId);
       bindBlockAction(targetUserId);
+      setupMessageButton(targetUserId, blockStatus);
+      bindMessageAction(targetUserId);
       if (!blockStatus.blockedByMe && !blockStatus.blockedMe) {
         await loadInterestStatus(targetUserId);
         bindInterestAction(targetUserId);
@@ -369,6 +417,8 @@ async function init() {
       }
       const interestBtn = byId('btn-interest');
       if (interestBtn) interestBtn.hidden = true;
+      const msgBtn = byId('btn-message-user');
+      if (msgBtn) msgBtn.hidden = true;
     } else if (error.status === 403) {
       setBlockFeedback('Este perfil não está disponível no momento.', 'error');
     }
